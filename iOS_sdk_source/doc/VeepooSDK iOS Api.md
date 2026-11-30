@@ -2658,6 +2658,14 @@ VPBleCentralManage.sharedBleManager().peripheralManage.veepooSDKSettingMessageTy
 
 
 
+设置设备的BT多媒体开关开启或关闭，如果是开启 && BT 未开启，会同时开启 BT 功能 {@link: veepooSDK_*openDeviceBTSwitch}*
+
+BT的连接状态统一使用 {@link VPBTConnectStateChangeBlock} 进行判断
+
+```objective-c
+- (void)veepooSDK_setDeviceBTWithMediaSwitch:(BOOL)mediaSwitch;
+```
+
 ## 设备BT连接状态改变的回调
 
 ### 前提
@@ -5059,6 +5067,10 @@ VPBleCentralManage.sharedBleManager().peripheralManage.veepooSDKWorldClockRead(w
 注意，如果支持自动测量时间间隔设置，以心率为例，则不应该与下方接口混用
 
 > veepooSDKSettingBaseFunctionType:settingState:completeBlock
+
+### 科学睡眠配置说明
+
+心率的配置，起始和结束时间一致，时间间隔为 0，则表示科学睡眠开启。
 
 ### 类名
 

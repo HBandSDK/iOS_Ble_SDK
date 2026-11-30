@@ -2638,6 +2638,16 @@ The connection status of BT is uniformly judged using {@link VPBTConnectStateCha
 
 
 
+Set the device's BT multimedia switch to enabled or disabled. If it is enabled && BT is not enabled, the BT function will also be enabled at the same time {@link: veepooSDK_*openDeviceBTSwitch}*
+
+The BT connection status should be determined uniformly using {@link VPBTConnectStateChangeBlock}.
+
+```objective-c
+- (void)veepooSDK_setDeviceBTWithMediaSwitch:(BOOL)mediaSwitch;
+```
+
+
+
 ## Callback for device BT connection status change
 
 ### Prerequisites
@@ -5041,6 +5051,10 @@ Note: If the automatic measurement interval setting is supported, taking heart r
 
 
 > veepooSDKSettingBaseFunctionType:settingState:completeBlock
+
+### Scientific Sleep Configuration Note
+
+For the heart rate configuration, if the start time and end time are the same and the time interval is 0, it indicates that scientific sleep is enabled.
 
 ### Class Name
 
