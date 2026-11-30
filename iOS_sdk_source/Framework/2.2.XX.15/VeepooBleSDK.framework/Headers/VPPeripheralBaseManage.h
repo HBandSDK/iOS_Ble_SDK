@@ -1005,6 +1005,10 @@
 /// BT的连接状态统一使用 {@link VPBTConnectStateChangeBlock} 进行判断
 - (void)veepooSDK_openDeviceBTSwitch;
 
+/// 设置设备的BT多媒体开关开启或关闭，如果是开启 && BT 未开启，会同时开启 BT 功能 {@link: veepooSDK_openDeviceBTSwitch}
+/// BT的连接状态统一使用 {@link VPBTConnectStateChangeBlock} 进行判断
+- (void)veepooSDK_setDeviceBTWithMediaSwitch:(BOOL)mediaSwitch;
+
 #pragma mark - 多导心电测量接口
 
 /// 开启/结束测量多导心电，只有支持这个项目才会触发代理的相应接口
