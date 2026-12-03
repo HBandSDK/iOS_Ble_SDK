@@ -99,6 +99,7 @@
 		FE47C4B52EB38F4A0038B3BE /* VPTextImageTransmissionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE47C4B32EB38F4A0038B3BE /* VPTextImageTransmissionViewController.swift */; };
 		FE47C4C12EB4BE8C0038B3BE /* VPPPGAccelerationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE47C4BE2EB4BE8C0038B3BE /* VPPPGAccelerationViewController.swift */; };
 		FE47C4D52EB8CC110038B3BE /* VPMicroTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE47C4D42EB8CC110038B3BE /* VPMicroTestViewController.swift */; };
+		FE50855730C10D2800F3103C /* VPTestHRVController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE50855630C10D2800F3103C /* VPTestHRVController.swift */; };
 		FE645EFA2A90CB0E009CCD50 /* VPTestDeviceSportViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE645EF92A90CB0E009CCD50 /* VPTestDeviceSportViewController.swift */; };
 		FE645F042A90D181009CCD50 /* VPFindPhoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE645F022A90D180009CCD50 /* VPFindPhoneViewController.swift */; };
 		FE645F052A90D181009CCD50 /* VPFindPhoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FE645F032A90D180009CCD50 /* VPFindPhoneViewController.xib */; };
@@ -288,6 +289,7 @@
 		FE47C4B32EB38F4A0038B3BE /* VPTextImageTransmissionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPTextImageTransmissionViewController.swift; sourceTree = "<group>"; };
 		FE47C4BE2EB4BE8C0038B3BE /* VPPPGAccelerationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPPPGAccelerationViewController.swift; sourceTree = "<group>"; };
 		FE47C4D42EB8CC110038B3BE /* VPMicroTestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPMicroTestViewController.swift; sourceTree = "<group>"; };
+		FE50855630C10D2800F3103C /* VPTestHRVController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPTestHRVController.swift; sourceTree = "<group>"; };
 		FE645EF92A90CB0E009CCD50 /* VPTestDeviceSportViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPTestDeviceSportViewController.swift; sourceTree = "<group>"; };
 		FE645F022A90D180009CCD50 /* VPFindPhoneViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPFindPhoneViewController.swift; sourceTree = "<group>"; };
 		FE645F032A90D180009CCD50 /* VPFindPhoneViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VPFindPhoneViewController.xib; sourceTree = "<group>"; };
@@ -447,6 +449,7 @@
 				67640D481E55C22E008D9D71 /* VPMessageRemindViewController.swift */,
 				67640D4B1E5698B2008D9D71 /* VPBaseFunctionRemindController.swift */,
 				67640D4E1E56CA04008D9D71 /* VPOterFunctionSettingController.swift */,
+				FE50855630C10D2800F3103C /* VPTestHRVController.swift */,
 				678368A51E58264A00C3BCB8 /* VPTestHeartController.swift */,
 				678368A61E58264A00C3BCB8 /* VPTestHeartController.xib */,
 				672E08301E5D36ED00F60750 /* VPTestBloodController.swift */,
@@ -1196,6 +1199,7 @@
 				678368A11E5814A600C3BCB8 /* VPHeartAlarmController.swift in Sources */,
 				6786EDBF214B620C00E03882 /* VPSettingScreenDurationController.swift in Sources */,
 				FE1707B730413A1800E3185E /* VPAGPSViewController.swift in Sources */,
+				FE50855730C10D2800F3103C /* VPTestHRVController.swift in Sources */,
 				FE27F0ED264A1DD50080CDA1 /* VPMapGPSTagViewController.swift in Sources */,
 				679EA6B31EEFDEA1003B7F44 /* VPSettingFemaleRelatedController.swift in Sources */,
 				FE645F042A90D181009CCD50 /* VPFindPhoneViewController.swift in Sources */,

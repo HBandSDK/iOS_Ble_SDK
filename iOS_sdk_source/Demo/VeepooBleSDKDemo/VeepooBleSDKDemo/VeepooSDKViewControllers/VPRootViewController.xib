@@ -9,7 +9,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="VPRootViewController" customModule="VeepooBleSDKDemo" customModuleProvider="target">
             <connections>
-                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="vpRoot-view-outlet"/>
                 <outlet property="vpDeviceAddressLabel" destination="lMU-uq-AdQ" id="soU-Pp-qVI"/>
                 <outlet property="vpDeviceBatteryLevelLabel" destination="zBj-PE-NCM" id="Xjf-wu-rR0"/>
                 <outlet property="vpDeviceCurrentStepLabel" destination="bYL-cp-n2U" id="SVP-ao-aIi"/>
@@ -281,6 +281,15 @@
                         <action selector="exportLogsAction:" destination="-1" eventType="touchUpInside" id="IOh-Va-cOh"/>
                     </connections>
                 </button>
+                <button opaque="NO" tag="12" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Qs6-3a-AqY">
+                    <rect key="frame" x="10" y="498" width="67.5" height="44"/>
+                    <color key="backgroundColor" red="0.53333333329999999" green="0.53333333329999999" blue="0.53333333329999999" alpha="1" colorSpace="calibratedRGB"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <state key="normal" title="HRV"/>
+                    <connections>
+                        <action selector="checkHRVDBData:" destination="-1" eventType="touchUpInside" id="5hp-XF-VVG"/>
+                    </connections>
+                </button>
             </subviews>
             <color key="backgroundColor" red="0.80000000000000004" green="0.80000000000000004" blue="0.80000000000000004" alpha="1" colorSpace="calibratedRGB"/>
             <constraints>
@@ -289,6 +298,7 @@
                 <constraint firstItem="ed1-02-LkC" firstAttribute="top" secondItem="XXT-dD-1JB" secondAttribute="top" id="1kU-wA-Drq"/>
                 <constraint firstItem="iwL-BD-aOS" firstAttribute="top" secondItem="Kvw-tf-5ON" secondAttribute="top" id="3VV-NT-fbk"/>
                 <constraint firstItem="ojV-NZ-Cmb" firstAttribute="height" secondItem="uBS-4b-x4K" secondAttribute="height" id="3ar-nz-w6S"/>
+                <constraint firstItem="Qs6-3a-AqY" firstAttribute="top" secondItem="XXT-dD-1JB" secondAttribute="bottom" constant="8" id="4Uc-Lt-wZY"/>
                 <constraint firstItem="J0R-Hf-fbP" firstAttribute="width" secondItem="jFu-zD-CUV" secondAttribute="width" id="59x-mU-JVh"/>
                 <constraint firstItem="zDb-ah-7Iz" firstAttribute="width" secondItem="Mtq-r8-dFL" secondAttribute="width" id="77X-5p-7bI"/>
                 <constraint firstItem="iwL-BD-aOS" firstAttribute="width" secondItem="Kvw-tf-5ON" secondAttribute="width" id="8ha-8z-MBM"/>
@@ -337,6 +347,7 @@
                 <constraint firstItem="Zrv-da-GvZ" firstAttribute="bottom" secondItem="mfb-Na-KAM" secondAttribute="bottom" id="Y41-Dc-dtg"/>
                 <constraint firstItem="XXT-dD-1JB" firstAttribute="leading" secondItem="jFu-zD-CUV" secondAttribute="leading" id="aC1-29-jD0"/>
                 <constraint firstAttribute="trailing" secondItem="t7F-lM-jVu" secondAttribute="trailing" constant="10" id="bAy-it-l7r"/>
+                <constraint firstItem="Qs6-3a-AqY" firstAttribute="width" secondItem="XXT-dD-1JB" secondAttribute="width" id="bm2-Fx-yej"/>
                 <constraint firstItem="uBS-4b-x4K" firstAttribute="height" secondItem="J0R-Hf-fbP" secondAttribute="height" id="d30-W4-cae"/>
                 <constraint firstItem="XXT-dD-1JB" firstAttribute="height" secondItem="jFu-zD-CUV" secondAttribute="height" id="dAu-zz-atK"/>
                 <constraint firstAttribute="trailing" secondItem="vFm-3K-qal" secondAttribute="trailing" constant="10" id="dQ3-LH-BKp"/>
@@ -359,6 +370,7 @@
                 <constraint firstItem="zDb-ah-7Iz" firstAttribute="leading" secondItem="Mtq-r8-dFL" secondAttribute="trailing" constant="10" id="jdL-Zu-p8e"/>
                 <constraint firstItem="gtx-gp-SAJ" firstAttribute="leading" secondItem="uBS-4b-x4K" secondAttribute="leading" id="jnC-Fh-8NR"/>
                 <constraint firstItem="dnm-SM-M1c" firstAttribute="leading" secondItem="zDb-ah-7Iz" secondAttribute="trailing" constant="10" id="k8n-pK-vfo"/>
+                <constraint firstItem="Qs6-3a-AqY" firstAttribute="height" secondItem="XXT-dD-1JB" secondAttribute="height" id="l3b-4g-WW8"/>
                 <constraint firstItem="Zrv-da-GvZ" firstAttribute="trailing" secondItem="HgM-7X-9K9" secondAttribute="trailing" id="msq-Ub-Ubd"/>
                 <constraint firstItem="gbR-H9-B20" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="10" id="nCB-FI-bAI"/>
                 <constraint firstItem="jQ5-rq-vDc" firstAttribute="bottom" secondItem="gtx-gp-SAJ" secondAttribute="bottom" id="oI9-YX-AHZ"/>
@@ -373,6 +385,7 @@
                 <constraint firstItem="HgM-7X-9K9" firstAttribute="width" secondItem="Kvw-tf-5ON" secondAttribute="width" id="rcC-Ua-EOA"/>
                 <constraint firstItem="jQ5-rq-vDc" firstAttribute="trailing" secondItem="ojV-NZ-Cmb" secondAttribute="trailing" id="sxH-49-y3L"/>
                 <constraint firstItem="jQ5-rq-vDc" firstAttribute="top" secondItem="gtx-gp-SAJ" secondAttribute="top" id="vbK-zu-vzd"/>
+                <constraint firstItem="Qs6-3a-AqY" firstAttribute="centerX" secondItem="XXT-dD-1JB" secondAttribute="centerX" id="vbn-LV-tDL"/>
                 <constraint firstItem="gtx-gp-SAJ" firstAttribute="top" secondItem="ed1-02-LkC" secondAttribute="top" id="wE1-wW-ELK"/>
                 <constraint firstItem="uf9-Tr-HJQ" firstAttribute="leading" secondItem="dnm-SM-M1c" secondAttribute="trailing" constant="10" id="woA-c4-JyS"/>
                 <constraint firstItem="dZc-pV-fc0" firstAttribute="height" secondItem="vFm-3K-qal" secondAttribute="height" id="xbe-5I-DAm"/>
@@ -380,7 +393,7 @@
                 <constraint firstItem="Zrv-da-GvZ" firstAttribute="leading" secondItem="HgM-7X-9K9" secondAttribute="leading" id="zLa-lX-tTQ"/>
                 <constraint firstItem="XXT-dD-1JB" firstAttribute="width" secondItem="jFu-zD-CUV" secondAttribute="width" id="zoW-jL-BAz"/>
             </constraints>
-            <point key="canvasLocation" x="24" y="52"/>
+            <point key="canvasLocation" x="22.5" y="51.760563380281688"/>
         </view>
     </objects>
 </document>

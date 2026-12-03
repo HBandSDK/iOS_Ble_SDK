@@ -528,6 +528,18 @@ class VPRootViewController: UIViewController {
                 }
             }
         }
+    @IBAction func checkHRVDBData(_ sender: Any) {
+        guard veepooBleManager.isConnected else {
+            AppDelegate.showHUD(message: "设备没有连接", hudModel: MBProgressHUDModeText, showView: view)
+            return
+        }
+        
+        // 需根据不同功能类型去判断
+        
+        
+        let vc: VPTestHRVController = .init()
+        navigationController?.pushViewController(vc, animated: true)
+    }
 }
 
 extension VPRootViewController {
