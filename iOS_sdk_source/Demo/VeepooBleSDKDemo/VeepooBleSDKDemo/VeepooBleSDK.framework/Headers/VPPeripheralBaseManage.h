@@ -754,6 +754,8 @@
 //Reset the device, device will reload, data will not clear. this operation will disconnect.
 //复位，设备会重新冷启动一遍，数据不会丢失。会与App断开连接
 - (void)veepooSDKResetDeviceData;
+
+// Power Off
 // 关机
 - (void)veepooSDKPowerOffDevice;
 
