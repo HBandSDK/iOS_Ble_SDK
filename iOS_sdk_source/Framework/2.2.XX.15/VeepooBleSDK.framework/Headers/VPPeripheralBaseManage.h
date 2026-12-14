@@ -1350,6 +1350,9 @@
 
 #pragma mark - 运动控制
 
+/// 新运动数据读取接口是否正在进行（内部判断，避免与老接口重复处理同一包数据）
+- (BOOL)veepooSDK_isReadingNewSportData;
+
 /// 读取设备存储的运动模式数据CRC列表
 /// - Parameter result: CRC数组回调，NSNumber 的类型是 uint16
 - (void)readDeviceSportCRCArr:(void(^_Nullable)(bool success, NSArray<NSNumber *> * _Nullable))result;
