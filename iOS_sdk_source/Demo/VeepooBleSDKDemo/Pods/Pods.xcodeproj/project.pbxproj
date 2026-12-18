@@ -7,58 +7,105 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		005C372ECE54640B5ED91E281B41D55E /* MJPropertyType.h in Headers */ = {isa = PBXBuildFile; fileRef = 1F2599BF87BF0D4F97C540E767C598D0 /* MJPropertyType.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		045E3EF32540D28D17682988717829BD /* NSObject+MJKeyValue.m in Sources */ = {isa = PBXBuildFile; fileRef = BEE11EBBBE7EB8F9893B5CCF845AA97B /* NSObject+MJKeyValue.m */; };
-		054CDFA286677D0481346E5ACF73EC10 /* MJPropertyKey.h in Headers */ = {isa = PBXBuildFile; fileRef = 69C0A1B1ED0684E264370121369AF4E8 /* MJPropertyKey.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		07001AC0996BE60A300662B816A2F12C /* FMDatabasePool.m in Sources */ = {isa = PBXBuildFile; fileRef = 9CD2FD03D5213FFB04BCA688B5589CA6 /* FMDatabasePool.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
-		1304EAE3B18C72E7B2B68C57EEA21D0E /* MJFoundation.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E41FE46785ADB644C65483F4DF5929C /* MJFoundation.m */; };
-		24E1430FA1054CBD879CAB0FA812C16E /* NSString+MJExtension.h in Headers */ = {isa = PBXBuildFile; fileRef = 873B327294C80639A17CB5653D0FA2C9 /* NSString+MJExtension.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		2B23C426118B178AD4290142E5AEF811 /* Pods-VeepooBleSDKDemo-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5B6C59D31475872126146677D1DD1721 /* Pods-VeepooBleSDKDemo-dummy.m */; };
-		2CCA3D634838EB8DF78043A20D06094B /* FMDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 08A9C2C3331EE8473606985BF5793819 /* FMDatabase.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
-		3F1741B87E665DF1BCE5CC179AC9212D /* NSObject+MJCoding.h in Headers */ = {isa = PBXBuildFile; fileRef = DC3E22C5BCC8642C2FAE60E540947C4A /* NSObject+MJCoding.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		3F55A4FFCD4FB2B207221A75E02CE41B /* FMDatabase.h in Headers */ = {isa = PBXBuildFile; fileRef = 07211D40E95E6CF4B7443AAAF8D0B18F /* FMDatabase.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		47E68C537FCEC01AC24118F349CE6F19 /* MJExtensionConst.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FF8AE19332D26C41EAC9379978C41EB /* MJExtensionConst.m */; };
-		5DB3D109723E7873BC735401A71E025D /* MJExtensionConst.h in Headers */ = {isa = PBXBuildFile; fileRef = AD2D3FE3F54A341951B03B29F9367376 /* MJExtensionConst.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		61A303BC065390011E343CA84715C80C /* NSObject+MJProperty.h in Headers */ = {isa = PBXBuildFile; fileRef = 176BB1E1AD6D2718B09764B4004E0892 /* NSObject+MJProperty.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		6344FCABCDE7C780A4ED8B3CE4D6B982 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		76DD928D87F94F4229950E2A42817CBA /* MJPropertyType.m in Sources */ = {isa = PBXBuildFile; fileRef = 026D8A48AA8FFFC5E9BCEE47B1C28AE7 /* MJPropertyType.m */; };
-		7F7980FD9D43035FE788779811792DC4 /* FMDB-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = DD3AE12EF1BF1B446F9EFA7858329DC3 /* FMDB-dummy.m */; };
-		850969135122C836F98342B47EE12933 /* FMDB-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 95D92A35DA9DE00AA5037F9A7A2F70E8 /* FMDB-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		87236E8E5ED6B27AA7C9C6791D952ABE /* NSObject+MJKeyValue.h in Headers */ = {isa = PBXBuildFile; fileRef = 5F37A3AB3252FCDEEAE4670BC052DDBF /* NSObject+MJKeyValue.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		8CA33CE7FE12EA368107C9B0B14088F0 /* MJPropertyKey.m in Sources */ = {isa = PBXBuildFile; fileRef = 96C09F4BB4CFD79723CD04FC6433332C /* MJPropertyKey.m */; };
-		8FF4328E5133CD6EB0C3E664054C48C2 /* FMResultSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 0BEE482612ACB63C86DC3C040B8657E1 /* FMResultSet.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
-		97BB368487FABEE7DD6572B2078C0334 /* MJProperty.h in Headers */ = {isa = PBXBuildFile; fileRef = 92456538ED53282E371F2AE0121C9301 /* MJProperty.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		9DA87C2B30998A18176447424B8846BD /* FMDatabasePool.h in Headers */ = {isa = PBXBuildFile; fileRef = 080479822C7152BF98D2D6681565968D /* FMDatabasePool.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		9FDC7D119A0E6806A253FDDEBCFF9B2C /* NSObject+MJProperty.m in Sources */ = {isa = PBXBuildFile; fileRef = 10027E0CB2C91DB8A91F4555786FC9C5 /* NSObject+MJProperty.m */; };
-		A2C2D8A8416AB970FCCAE6BCF7411496 /* MJProperty.m in Sources */ = {isa = PBXBuildFile; fileRef = 6E6A2437A3C88F5BAAD480D30633A4A5 /* MJProperty.m */; };
-		AB78F1315EA1F46F8E075EEC144DE99E /* FMDB.h in Headers */ = {isa = PBXBuildFile; fileRef = CE4E360A89E97C49291AFC5F3E20662C /* FMDB.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		B20605DB6C93A4FF81A819442AAC484A /* MJExtension.h in Headers */ = {isa = PBXBuildFile; fileRef = B456EC4E649DF1AEA7D24E3D4F5678FF /* MJExtension.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		B4139BCC0448E26C28E01950133EEDA0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		B41EB0ACCF769907F266E258BA819A53 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		B94B5568626FAA19AC123B8ED251FAB0 /* NSObject+MJClass.h in Headers */ = {isa = PBXBuildFile; fileRef = CA91D5756C16BCC79C080B00733C970E /* NSObject+MJClass.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		C9DD4D212CEA235BE8A5C3E0B14812F2 /* FMDatabaseQueue.h in Headers */ = {isa = PBXBuildFile; fileRef = A308D2AA4119A37B963275D93EBCA2FD /* FMDatabaseQueue.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		CCBC45668BE449BCAF00A5A054E1F73E /* NSString+MJExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = 219F20480BB2B48C536257B4904F72F3 /* NSString+MJExtension.m */; };
-		D0C0DACCD7C986549D4D1FA9F2C8913A /* Pods-VeepooBleSDKDemo-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 19C8DEDBA7B819CD2ECC75207E6B6883 /* Pods-VeepooBleSDKDemo-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		D1530BF366B289F985E6C2ABDB836B51 /* MJFoundation.h in Headers */ = {isa = PBXBuildFile; fileRef = 2AA1D181B24560AE97C0B6847FDCDC54 /* MJFoundation.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		D59E90493967BB2F6751379428D479A4 /* FMDatabaseAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 976C39BAAED423BD136F9084AB51E9E0 /* FMDatabaseAdditions.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
-		DFA5AE4763E40E994BEEE491C22B4AA8 /* FMResultSet.h in Headers */ = {isa = PBXBuildFile; fileRef = E4713CFAB6D46304FAD6BD2058A01752 /* FMResultSet.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		E113A70765BC4AACD798C69745BAB7E4 /* NSObject+MJClass.m in Sources */ = {isa = PBXBuildFile; fileRef = D0A29AA9B1F89A5FA37890CFE25729BA /* NSObject+MJClass.m */; };
-		E1DA453AA79F6A30AF8A431E5367E19A /* MJExtension-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 82A69B8FC3D1450FE163C6DEDDB56F71 /* MJExtension-dummy.m */; };
-		E8EE98DD0FA7CBA5FA488195BFC662FF /* FMDatabaseAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = D5696AB88C84323CF3D3A667AC7DF2B0 /* FMDatabaseAdditions.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		EB60035B0E6E450111EDB6675DFD3AA2 /* NSObject+MJCoding.m in Sources */ = {isa = PBXBuildFile; fileRef = D57D5EE174E9D40A2707E8D7B0FD136B /* NSObject+MJCoding.m */; };
-		ED114775C24CFF87F53938B0634B7136 /* FMDatabaseQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 4628217C271B0DEEAC03BB3277347CE8 /* FMDatabaseQueue.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
-		F18550CEE889E9AA92861B1CBD7C7BE3 /* MJExtension-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BBCEA747363410B4B06B219AADE2819 /* MJExtension-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		005C372ECE54640B5ED91E281B41D55E /* MJPropertyType.h in Headers */ = {isa = PBXBuildFile; fileRef = FA58FF97643856F4D22805C552B45CC0 /* MJPropertyType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		01171E0FE48D186A6DC09D7AE0355A81 /* ConstraintViewDSL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7511C5FAB55B95400640CCFF0A374996 /* ConstraintViewDSL.swift */; };
+		026ED8EA1DF19196A7FB0CF05EA1FE33 /* Typealiases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E0B8470FA428328169386DEB7C37AF /* Typealiases.swift */; };
+		045E3EF32540D28D17682988717829BD /* NSObject+MJKeyValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 6978A4EA1B2D2EA776234A21A5ADB4FB /* NSObject+MJKeyValue.m */; };
+		054CDFA286677D0481346E5ACF73EC10 /* MJPropertyKey.h in Headers */ = {isa = PBXBuildFile; fileRef = 1CA07F3D85B21798F565615C11BB8AD9 /* MJPropertyKey.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		07001AC0996BE60A300662B816A2F12C /* FMDatabasePool.m in Sources */ = {isa = PBXBuildFile; fileRef = EF2B0645C87E88E247B9245104CC4585 /* FMDatabasePool.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
+		0F400950234FFBFC9B65982BAA2A64EC /* ConstraintPriorityTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217B6A52A139B414A5EAF15BB4BBB028 /* ConstraintPriorityTarget.swift */; };
+		1304EAE3B18C72E7B2B68C57EEA21D0E /* MJFoundation.m in Sources */ = {isa = PBXBuildFile; fileRef = 63D2447FCAD2165498F2E0E27C28C51D /* MJFoundation.m */; };
+		170F42F246537BCE20A4375111E5E156 /* ConstraintDirectionalInsetTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB248DA99998FB89BE614533F86BD049 /* ConstraintDirectionalInsetTarget.swift */; };
+		1BEC2CB950AC6CB5CB16FE696631518C /* SnapKit-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = AAFE4604FF1665FF89D4E2CA38AB42CE /* SnapKit-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		1EC5818112422B6CC1D6F87906BA6186 /* LayoutConstraint.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB447F03AAFDC10F6DF860029B0584EC /* LayoutConstraint.swift */; };
+		24E1430FA1054CBD879CAB0FA812C16E /* NSString+MJExtension.h in Headers */ = {isa = PBXBuildFile; fileRef = C065FD94AEA36723776161B106A56F95 /* NSString+MJExtension.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		28072E7869C2B681C6034348E17D6C26 /* Pods-VeepooBleSDKDemo-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5B6C59D31475872126146677D1DD1721 /* Pods-VeepooBleSDKDemo-dummy.m */; };
+		2CCA3D634838EB8DF78043A20D06094B /* FMDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E05D9F051B3A205608534E4690724BF /* FMDatabase.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
+		2D6DB69B85E9FCADA93BCAB8A2F0F4AD /* ConstraintMakerExtendable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853051E8EF47D485B54638999B8D9B02 /* ConstraintMakerExtendable.swift */; };
+		2E2DE357F83C288ED2AC6FA9CCCBC0F6 /* ConstraintDirectionalInsets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC972096613DA7D227F535056642C59 /* ConstraintDirectionalInsets.swift */; };
+		3F1741B87E665DF1BCE5CC179AC9212D /* NSObject+MJCoding.h in Headers */ = {isa = PBXBuildFile; fileRef = 0A6953A7290DBC760E90AC1E82B145DB /* NSObject+MJCoding.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3F55A4FFCD4FB2B207221A75E02CE41B /* FMDatabase.h in Headers */ = {isa = PBXBuildFile; fileRef = 70999AEE49FC855840BBA1BA1049F5BB /* FMDatabase.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3FFA3134DCCF9A2D213612F07374D3F5 /* ConstraintView+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52D964063F98182F53E6C6D88ABED43 /* ConstraintView+Extensions.swift */; };
+		47E68C537FCEC01AC24118F349CE6F19 /* MJExtensionConst.m in Sources */ = {isa = PBXBuildFile; fileRef = 7CBA0C5BA841AC570FEDD7325D3AE602 /* MJExtensionConst.m */; };
+		4F5D0D5A3C67274E6ED789FEFCA4BCD4 /* ConstraintDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A4081C5588D03D170BDB519C06BFD8 /* ConstraintDescription.swift */; };
+		4F634689BE2B27352FE92383B024BF57 /* LayoutConstraintItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80ED9FE0A90888A71C098766E2B7F27F /* LayoutConstraintItem.swift */; };
+		5168D44DF080951F61A7DA9D0442885E /* ConstraintInsetTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26AD3D98805F150EB0EE2386C056D453 /* ConstraintInsetTarget.swift */; };
+		52076D385B3223B488596AB32082FD42 /* ConstraintMakerRelatable+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2BCE0DF173A34C3CDC0A098BBB9209 /* ConstraintMakerRelatable+Extensions.swift */; };
+		523AF04B726E1996CFC31A9A7DFD0E79 /* Debugging.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C17AECF3BCD89DFD8BCD19E764016A /* Debugging.swift */; };
+		5DB3D109723E7873BC735401A71E025D /* MJExtensionConst.h in Headers */ = {isa = PBXBuildFile; fileRef = EE66B23C9DB86E26425BD372A1C5F567 /* MJExtensionConst.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		61A303BC065390011E343CA84715C80C /* NSObject+MJProperty.h in Headers */ = {isa = PBXBuildFile; fileRef = 431311F2795D7B761001A45B4B520EEF /* NSObject+MJProperty.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		68FF28B713F542A94366D77849F1B153 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		760DFBAC0CB5C22ABDC8C70C53C5081B /* ConstraintMakerFinalizable.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A61DB4B482B2E35A86F04A76BA51DD /* ConstraintMakerFinalizable.swift */; };
+		764EC73A8367B30EDC9C9CA0C9FC9F7E /* ConstraintLayoutGuide+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94240846D5582FB1D241209F0743C40E /* ConstraintLayoutGuide+Extensions.swift */; };
+		76DD928D87F94F4229950E2A42817CBA /* MJPropertyType.m in Sources */ = {isa = PBXBuildFile; fileRef = 3F0EB4706D89A95F8FAB63D9FC723EB1 /* MJPropertyType.m */; };
+		7D9D7292BDD4DE452AA91BA5BADC351B /* ConstraintRelatableTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE25DBBF00E765AB31C8626F5C256F8A /* ConstraintRelatableTarget.swift */; };
+		7F7980FD9D43035FE788779811792DC4 /* FMDB-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 235B6B01B11617DD2716A83259EE35FE /* FMDB-dummy.m */; };
+		850969135122C836F98342B47EE12933 /* FMDB-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 32AD24D365E23B5C4230ECE5E1D46BED /* FMDB-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		865C28AE09B6BA459C1202E2577762AE /* ConstraintInsets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AF89423BE598CB48BC9E24757CF966 /* ConstraintInsets.swift */; };
+		87236E8E5ED6B27AA7C9C6791D952ABE /* NSObject+MJKeyValue.h in Headers */ = {isa = PBXBuildFile; fileRef = 311CA024A7FC25BC47AB9C8C5D00E06D /* NSObject+MJKeyValue.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		889EC03F61DB019F3A560DC3E9B507B9 /* ConstraintOffsetTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E966A0D8EA64F0FB4B7D36BF6D4CE514 /* ConstraintOffsetTarget.swift */; };
+		8915C10368B7024103B75A5220ADBD6C /* ConstraintLayoutGuideDSL.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B2B5C98BC38682BFB4521D319582FF /* ConstraintLayoutGuideDSL.swift */; };
+		8CA33CE7FE12EA368107C9B0B14088F0 /* MJPropertyKey.m in Sources */ = {isa = PBXBuildFile; fileRef = 06229688A93E137C247E08568ACECE2C /* MJPropertyKey.m */; };
+		8FC3018F3BE0FE96AA5717BD0E0BA53E /* ConstraintConstantTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F92EF91BD9B87D0CDBCD9DD464A0DF2F /* ConstraintConstantTarget.swift */; };
+		8FD7AE5EE36CEAEAE366E2DCCE2A260A /* ConstraintLayoutGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08EE71F76C8930E3AA4955AA0FEDB321 /* ConstraintLayoutGuide.swift */; };
+		8FF4328E5133CD6EB0C3E664054C48C2 /* FMResultSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 86C2AA8294B23ECE1A2D73DB04630CAE /* FMResultSet.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
+		97BB368487FABEE7DD6572B2078C0334 /* MJProperty.h in Headers */ = {isa = PBXBuildFile; fileRef = DAD048DB88A49661AE22FB7719691832 /* MJProperty.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9A3F10F1FCA29CC49F9C5941A49EC7C2 /* ConstraintMakerRelatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096AF3AA38D2AFE3726F235B9C958F29 /* ConstraintMakerRelatable.swift */; };
+		9DA87C2B30998A18176447424B8846BD /* FMDatabasePool.h in Headers */ = {isa = PBXBuildFile; fileRef = A3FD2523FA620162A7AC0104DC3FC62B /* FMDatabasePool.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9EFEA7BB9D711A84722221899CAA6BBC /* ConstraintMakerEditable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C1FBAE07E9DBC018A7FEACCA300E039 /* ConstraintMakerEditable.swift */; };
+		9FDC7D119A0E6806A253FDDEBCFF9B2C /* NSObject+MJProperty.m in Sources */ = {isa = PBXBuildFile; fileRef = 21322AC2823DD1E523E8A01D0225E145 /* NSObject+MJProperty.m */; };
+		A2C2D8A8416AB970FCCAE6BCF7411496 /* MJProperty.m in Sources */ = {isa = PBXBuildFile; fileRef = 7AA117A465708B855013026BE63ECED9 /* MJProperty.m */; };
+		AB78F1315EA1F46F8E075EEC144DE99E /* FMDB.h in Headers */ = {isa = PBXBuildFile; fileRef = 5C1B733348A77F4A1A9C87D444F447DE /* FMDB.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		ADEFAE997CA363D5D67ED180F20A1B56 /* ConstraintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726F2B638BC4414AB7FB77BB70ACFCE6 /* ConstraintView.swift */; };
+		B20605DB6C93A4FF81A819442AAC484A /* MJExtension.h in Headers */ = {isa = PBXBuildFile; fileRef = D7555D054DA11C4FACC413BBC7AFD6A8 /* MJExtension.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		B348B4583DF71160FF37168C1973A778 /* Constraint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C58B0727AE39125AB37B335D46EB379 /* Constraint.swift */; };
+		B66A0634683451B561839AEA57D02A51 /* SnapKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = AC83C312F073F6C32BDDB0C6ACB064B7 /* SnapKit-dummy.m */; };
+		B7BC36F9B98B892E50D9AA47C3133F7F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		B849704FA7AD941C66B25B1BCD879673 /* UILayoutSupport+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E4F73F5BB98D8C2393625112DEC286 /* UILayoutSupport+Extensions.swift */; };
+		B94B5568626FAA19AC123B8ED251FAB0 /* NSObject+MJClass.h in Headers */ = {isa = PBXBuildFile; fileRef = E8D709BDF83B5132186367702F915298 /* NSObject+MJClass.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C080CEB67AF68004A94439C4AA5DAAE8 /* ConstraintPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEB79E08AF3D4D0ABC7298532A5DB01 /* ConstraintPriority.swift */; };
+		C29021B3EE37E11C1C9918A98845B9FA /* ConstraintMakerPrioritizable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E05F80737722A949360B53F25726A9 /* ConstraintMakerPrioritizable.swift */; };
+		C8A1FC6BB45E716E4FE6603F1D55C725 /* ConstraintItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33DC1CC51936E5379E7E6B9ACBE19EF1 /* ConstraintItem.swift */; };
+		C9DD4D212CEA235BE8A5C3E0B14812F2 /* FMDatabaseQueue.h in Headers */ = {isa = PBXBuildFile; fileRef = C5ACECF4443378177AF619D7F1B56DF1 /* FMDatabaseQueue.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CCBC45668BE449BCAF00A5A054E1F73E /* NSString+MJExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = D6066D7C4E20D8C4843C93D8DBD9332C /* NSString+MJExtension.m */; };
+		D1530BF366B289F985E6C2ABDB836B51 /* MJFoundation.h in Headers */ = {isa = PBXBuildFile; fileRef = E1838B6925D988CF4D7DC6877FAFA2DC /* MJFoundation.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D4216AA52E505FC79211F5D68C117A08 /* ConstraintMultiplierTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46422909542064A69F296F1AE71A614F /* ConstraintMultiplierTarget.swift */; };
+		D59E90493967BB2F6751379428D479A4 /* FMDatabaseAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 2B6D2ABFCE0B0FC4F3FA3C768CE0D829 /* FMDatabaseAdditions.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
+		D6E94B6D1629146FF5EFFB9EA01FB7AE /* ConstraintAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8F8A0684BF4F89A7E7ECA6EEE89A14 /* ConstraintAttributes.swift */; };
+		DAD916F0D647EA2AFD6FD8F9BD4CBFFC /* ConstraintDSL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F669EDDE84C031C27AE3CB5205865F /* ConstraintDSL.swift */; };
+		DFA5AE4763E40E994BEEE491C22B4AA8 /* FMResultSet.h in Headers */ = {isa = PBXBuildFile; fileRef = 3B124C3C721DF89A7E18558F818F045B /* FMResultSet.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E113A70765BC4AACD798C69745BAB7E4 /* NSObject+MJClass.m in Sources */ = {isa = PBXBuildFile; fileRef = 0F11FE9AC84F7ABF40DBEE79BA5C55FB /* NSObject+MJClass.m */; };
+		E1DA453AA79F6A30AF8A431E5367E19A /* MJExtension-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7AED857250CEFBD85DEEAF771E678E /* MJExtension-dummy.m */; };
+		E8EE98DD0FA7CBA5FA488195BFC662FF /* FMDatabaseAdditions.h in Headers */ = {isa = PBXBuildFile; fileRef = DB2DD9038BE76DFCE9EDF27DE0203028 /* FMDatabaseAdditions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EAEEC4A6ABB4CA930A8EE93370231B04 /* ConstraintLayoutSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746A8AC0AC20E667BD10B4D52CAA8EB7 /* ConstraintLayoutSupport.swift */; };
+		EB60035B0E6E450111EDB6675DFD3AA2 /* NSObject+MJCoding.m in Sources */ = {isa = PBXBuildFile; fileRef = 9FF55EAF965068BAE8572CC0258EF36D /* NSObject+MJCoding.m */; };
+		EC7215177F5D8266143580AFB9AFDB07 /* ConstraintConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6693E6CF636BF686E188860DF9786394 /* ConstraintConfig.swift */; };
+		ED114775C24CFF87F53938B0634B7136 /* FMDatabaseQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 6F74043B96F47EF946246B1C4107796B /* FMDatabaseQueue.m */; settings = {COMPILER_FLAGS = "-DOS_OBJECT_USE_OBJC=0"; }; };
+		EEE43217637134FDFD8615FF30D360C7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		F029EC7FA3BE9D9F5B088A6E1D82C7D8 /* Pods-VeepooBleSDKDemo-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 19C8DEDBA7B819CD2ECC75207E6B6883 /* Pods-VeepooBleSDKDemo-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F0D1839EBCA41DC4580670035F59D979 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
+		F18550CEE889E9AA92861B1CBD7C7BE3 /* MJExtension-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = BB966BC26DE8C755BCC8FF62C455FCED /* MJExtension-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F3BFE2670A1DF08FAB318D5694DE00B4 /* ConstraintMaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F15696476DD0F63FACA6B64056CD47 /* ConstraintMaker.swift */; };
+		F951854161745E08D24CF9737B740C1C /* ConstraintRelation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A535FB6143626B3CB781423B78FBEA1F /* ConstraintRelation.swift */; };
+		FBC5863E865CCC65029E8A71677160C9 /* ConstraintLayoutSupportDSL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD85D1FE247B675E6C2D884CAB3FA29 /* ConstraintLayoutSupportDSL.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		52ED6AA286AF8D945B123312540BA265 /* PBXContainerItemProxy */ = {
+		3C2220E1B63E3B7800B9513F3C99D081 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 4D3BA58D0583DF37575CACAB3DDADC85;
 			remoteInfo = MJExtension;
 		};
-		DCE2B91E1714B4BC63BD4097B0AC36DC /* PBXContainerItemProxy */ = {
+		7CA599BC22D24824AA6E6C643A0D8403 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19622742EBA51E823D6DAE3F8CDBFAD4;
+			remoteInfo = SnapKit;
+		};
+		F5DDB9950581DBAD717848DF72D840BE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
@@ -68,82 +115,127 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		026D8A48AA8FFFC5E9BCEE47B1C28AE7 /* MJPropertyType.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJPropertyType.m; path = MJExtension/MJPropertyType.m; sourceTree = "<group>"; };
-		07211D40E95E6CF4B7443AAAF8D0B18F /* FMDatabase.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabase.h; path = src/fmdb/FMDatabase.h; sourceTree = "<group>"; };
-		080479822C7152BF98D2D6681565968D /* FMDatabasePool.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabasePool.h; path = src/fmdb/FMDatabasePool.h; sourceTree = "<group>"; };
-		08A9C2C3331EE8473606985BF5793819 /* FMDatabase.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabase.m; path = src/fmdb/FMDatabase.m; sourceTree = "<group>"; };
-		0BEE482612ACB63C86DC3C040B8657E1 /* FMResultSet.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMResultSet.m; path = src/fmdb/FMResultSet.m; sourceTree = "<group>"; };
-		10027E0CB2C91DB8A91F4555786FC9C5 /* NSObject+MJProperty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJProperty.m"; path = "MJExtension/NSObject+MJProperty.m"; sourceTree = "<group>"; };
-		176BB1E1AD6D2718B09764B4004E0892 /* NSObject+MJProperty.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJProperty.h"; path = "MJExtension/NSObject+MJProperty.h"; sourceTree = "<group>"; };
+		06229688A93E137C247E08568ACECE2C /* MJPropertyKey.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJPropertyKey.m; path = MJExtension/MJPropertyKey.m; sourceTree = "<group>"; };
+		06EF06E352D7E1D6F1B1C3353ED0EF71 /* SnapKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = SnapKit.modulemap; sourceTree = "<group>"; };
+		08EE71F76C8930E3AA4955AA0FEDB321 /* ConstraintLayoutGuide.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutGuide.swift; path = Sources/ConstraintLayoutGuide.swift; sourceTree = "<group>"; };
+		096AF3AA38D2AFE3726F235B9C958F29 /* ConstraintMakerRelatable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerRelatable.swift; path = Sources/ConstraintMakerRelatable.swift; sourceTree = "<group>"; };
+		0A6953A7290DBC760E90AC1E82B145DB /* NSObject+MJCoding.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJCoding.h"; path = "MJExtension/NSObject+MJCoding.h"; sourceTree = "<group>"; };
+		0E05D9F051B3A205608534E4690724BF /* FMDatabase.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabase.m; path = src/fmdb/FMDatabase.m; sourceTree = "<group>"; };
+		0E7AED857250CEFBD85DEEAF771E678E /* MJExtension-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "MJExtension-dummy.m"; sourceTree = "<group>"; };
+		0F11FE9AC84F7ABF40DBEE79BA5C55FB /* NSObject+MJClass.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJClass.m"; path = "MJExtension/NSObject+MJClass.m"; sourceTree = "<group>"; };
+		19A4081C5588D03D170BDB519C06BFD8 /* ConstraintDescription.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDescription.swift; path = Sources/ConstraintDescription.swift; sourceTree = "<group>"; };
 		19C8DEDBA7B819CD2ECC75207E6B6883 /* Pods-VeepooBleSDKDemo-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-VeepooBleSDKDemo-umbrella.h"; sourceTree = "<group>"; };
-		1BBCEA747363410B4B06B219AADE2819 /* MJExtension-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MJExtension-umbrella.h"; sourceTree = "<group>"; };
-		1F2599BF87BF0D4F97C540E767C598D0 /* MJPropertyType.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJPropertyType.h; path = MJExtension/MJPropertyType.h; sourceTree = "<group>"; };
-		1FF8AE19332D26C41EAC9379978C41EB /* MJExtensionConst.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJExtensionConst.m; path = MJExtension/MJExtensionConst.m; sourceTree = "<group>"; };
-		219F20480BB2B48C536257B4904F72F3 /* NSString+MJExtension.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSString+MJExtension.m"; path = "MJExtension/NSString+MJExtension.m"; sourceTree = "<group>"; };
-		2AA1D181B24560AE97C0B6847FDCDC54 /* MJFoundation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJFoundation.h; path = MJExtension/MJFoundation.h; sourceTree = "<group>"; };
-		2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MJExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		358F263AC710CA8E01DEB14FCD4331BE /* MJExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MJExtension.release.xcconfig; sourceTree = "<group>"; };
-		384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		4628217C271B0DEEAC03BB3277347CE8 /* FMDatabaseQueue.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabaseQueue.m; path = src/fmdb/FMDatabaseQueue.m; sourceTree = "<group>"; };
-		48B5FEB6509844201783EC3D9DA1DEF1 /* MJExtension-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MJExtension-prefix.pch"; sourceTree = "<group>"; };
-		498B312D18D7CD3A31E892A0D81BF365 /* FMDB-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "FMDB-prefix.pch"; sourceTree = "<group>"; };
-		4E41FE46785ADB644C65483F4DF5929C /* MJFoundation.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJFoundation.m; path = MJExtension/MJFoundation.m; sourceTree = "<group>"; };
+		1CA07F3D85B21798F565615C11BB8AD9 /* MJPropertyKey.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJPropertyKey.h; path = MJExtension/MJPropertyKey.h; sourceTree = "<group>"; };
+		21322AC2823DD1E523E8A01D0225E145 /* NSObject+MJProperty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJProperty.m"; path = "MJExtension/NSObject+MJProperty.m"; sourceTree = "<group>"; };
+		217B6A52A139B414A5EAF15BB4BBB028 /* ConstraintPriorityTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintPriorityTarget.swift; path = Sources/ConstraintPriorityTarget.swift; sourceTree = "<group>"; };
+		235B6B01B11617DD2716A83259EE35FE /* FMDB-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "FMDB-dummy.m"; sourceTree = "<group>"; };
+		26AD3D98805F150EB0EE2386C056D453 /* ConstraintInsetTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintInsetTarget.swift; path = Sources/ConstraintInsetTarget.swift; sourceTree = "<group>"; };
+		2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = MJExtension; path = MJExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B6D2ABFCE0B0FC4F3FA3C768CE0D829 /* FMDatabaseAdditions.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabaseAdditions.m; path = src/fmdb/FMDatabaseAdditions.m; sourceTree = "<group>"; };
+		2BC972096613DA7D227F535056642C59 /* ConstraintDirectionalInsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDirectionalInsets.swift; path = Sources/ConstraintDirectionalInsets.swift; sourceTree = "<group>"; };
+		2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		311CA024A7FC25BC47AB9C8C5D00E06D /* NSObject+MJKeyValue.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJKeyValue.h"; path = "MJExtension/NSObject+MJKeyValue.h"; sourceTree = "<group>"; };
+		32AD24D365E23B5C4230ECE5E1D46BED /* FMDB-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "FMDB-umbrella.h"; sourceTree = "<group>"; };
+		33DC1CC51936E5379E7E6B9ACBE19EF1 /* ConstraintItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintItem.swift; path = Sources/ConstraintItem.swift; sourceTree = "<group>"; };
+		3B124C3C721DF89A7E18558F818F045B /* FMResultSet.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMResultSet.h; path = src/fmdb/FMResultSet.h; sourceTree = "<group>"; };
+		3F0EB4706D89A95F8FAB63D9FC723EB1 /* MJPropertyType.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJPropertyType.m; path = MJExtension/MJPropertyType.m; sourceTree = "<group>"; };
+		431311F2795D7B761001A45B4B520EEF /* NSObject+MJProperty.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJProperty.h"; path = "MJExtension/NSObject+MJProperty.h"; sourceTree = "<group>"; };
+		46422909542064A69F296F1AE71A614F /* ConstraintMultiplierTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMultiplierTarget.swift; path = Sources/ConstraintMultiplierTarget.swift; sourceTree = "<group>"; };
 		51B6721D4CB8A1663851CE0496847227 /* Pods-VeepooBleSDKDemo.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-VeepooBleSDKDemo.modulemap"; sourceTree = "<group>"; };
-		54B512B98254AE4DAA9296CC3E3FF6AE /* MJExtension-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "MJExtension-Info.plist"; sourceTree = "<group>"; };
-		5645651E3CB5FEC1721308B20B77DA2B /* FMDB.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = FMDB.modulemap; sourceTree = "<group>"; };
-		5A8BF182D8B1EBD231BF9FCCA398E2B8 /* MJExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MJExtension.debug.xcconfig; sourceTree = "<group>"; };
 		5B6C59D31475872126146677D1DD1721 /* Pods-VeepooBleSDKDemo-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-VeepooBleSDKDemo-dummy.m"; sourceTree = "<group>"; };
-		5EE6F0E81A5F94309B9AAE2582AE005F /* FMDB-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "FMDB-Info.plist"; sourceTree = "<group>"; };
-		5F37A3AB3252FCDEEAE4670BC052DDBF /* NSObject+MJKeyValue.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJKeyValue.h"; path = "MJExtension/NSObject+MJKeyValue.h"; sourceTree = "<group>"; };
+		5C1B733348A77F4A1A9C87D444F447DE /* FMDB.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDB.h; path = src/fmdb/FMDB.h; sourceTree = "<group>"; };
 		621DC2EAF084A67C0B0591C4F95C79DA /* Pods-VeepooBleSDKDemo-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-VeepooBleSDKDemo-frameworks.sh"; sourceTree = "<group>"; };
-		69C0A1B1ED0684E264370121369AF4E8 /* MJPropertyKey.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJPropertyKey.h; path = MJExtension/MJPropertyKey.h; sourceTree = "<group>"; };
-		6E6A2437A3C88F5BAAD480D30633A4A5 /* MJProperty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJProperty.m; path = MJExtension/MJProperty.m; sourceTree = "<group>"; };
+		62EF6641ACFC60303391C1F0C2F7F232 /* MJExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MJExtension.debug.xcconfig; sourceTree = "<group>"; };
+		63D2447FCAD2165498F2E0E27C28C51D /* MJFoundation.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJFoundation.m; path = MJExtension/MJFoundation.m; sourceTree = "<group>"; };
+		6693E6CF636BF686E188860DF9786394 /* ConstraintConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintConfig.swift; path = Sources/ConstraintConfig.swift; sourceTree = "<group>"; };
+		6978A4EA1B2D2EA776234A21A5ADB4FB /* NSObject+MJKeyValue.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJKeyValue.m"; path = "MJExtension/NSObject+MJKeyValue.m"; sourceTree = "<group>"; };
+		6F74043B96F47EF946246B1C4107796B /* FMDatabaseQueue.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabaseQueue.m; path = src/fmdb/FMDatabaseQueue.m; sourceTree = "<group>"; };
+		6FD85D1FE247B675E6C2D884CAB3FA29 /* ConstraintLayoutSupportDSL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutSupportDSL.swift; path = Sources/ConstraintLayoutSupportDSL.swift; sourceTree = "<group>"; };
+		7084364E852488950EE0DC14B8F91054 /* MJExtension.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = MJExtension.modulemap; sourceTree = "<group>"; };
+		70999AEE49FC855840BBA1BA1049F5BB /* FMDatabase.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabase.h; path = src/fmdb/FMDatabase.h; sourceTree = "<group>"; };
+		726F2B638BC4414AB7FB77BB70ACFCE6 /* ConstraintView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintView.swift; path = Sources/ConstraintView.swift; sourceTree = "<group>"; };
+		746A8AC0AC20E667BD10B4D52CAA8EB7 /* ConstraintLayoutSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutSupport.swift; path = Sources/ConstraintLayoutSupport.swift; sourceTree = "<group>"; };
+		7511C5FAB55B95400640CCFF0A374996 /* ConstraintViewDSL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintViewDSL.swift; path = Sources/ConstraintViewDSL.swift; sourceTree = "<group>"; };
+		7AA117A465708B855013026BE63ECED9 /* MJProperty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJProperty.m; path = MJExtension/MJProperty.m; sourceTree = "<group>"; };
 		7ADCE9B945D47CC3EAF66469AB16B4AC /* Pods-VeepooBleSDKDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-VeepooBleSDKDemo.release.xcconfig"; sourceTree = "<group>"; };
-		82A69B8FC3D1450FE163C6DEDDB56F71 /* MJExtension-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "MJExtension-dummy.m"; sourceTree = "<group>"; };
-		873B327294C80639A17CB5653D0FA2C9 /* NSString+MJExtension.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSString+MJExtension.h"; path = "MJExtension/NSString+MJExtension.h"; sourceTree = "<group>"; };
-		92456538ED53282E371F2AE0121C9301 /* MJProperty.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJProperty.h; path = MJExtension/MJProperty.h; sourceTree = "<group>"; };
-		95D92A35DA9DE00AA5037F9A7A2F70E8 /* FMDB-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "FMDB-umbrella.h"; sourceTree = "<group>"; };
-		96C09F4BB4CFD79723CD04FC6433332C /* MJPropertyKey.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJPropertyKey.m; path = MJExtension/MJPropertyKey.m; sourceTree = "<group>"; };
-		976C39BAAED423BD136F9084AB51E9E0 /* FMDatabaseAdditions.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabaseAdditions.m; path = src/fmdb/FMDatabaseAdditions.m; sourceTree = "<group>"; };
-		9CD2FD03D5213FFB04BCA688B5589CA6 /* FMDatabasePool.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabasePool.m; path = src/fmdb/FMDatabasePool.m; sourceTree = "<group>"; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		A308D2AA4119A37B963275D93EBCA2FD /* FMDatabaseQueue.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabaseQueue.h; path = src/fmdb/FMDatabaseQueue.h; sourceTree = "<group>"; };
-		A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = FMDB.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB46AC76A086C7B6579F1F2F1B4A7652 /* MJExtension.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = MJExtension.modulemap; sourceTree = "<group>"; };
+		7CBA0C5BA841AC570FEDD7325D3AE602 /* MJExtensionConst.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = MJExtensionConst.m; path = MJExtension/MJExtensionConst.m; sourceTree = "<group>"; };
+		80ED9FE0A90888A71C098766E2B7F27F /* LayoutConstraintItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LayoutConstraintItem.swift; path = Sources/LayoutConstraintItem.swift; sourceTree = "<group>"; };
+		81F669EDDE84C031C27AE3CB5205865F /* ConstraintDSL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDSL.swift; path = Sources/ConstraintDSL.swift; sourceTree = "<group>"; };
+		84F15696476DD0F63FACA6B64056CD47 /* ConstraintMaker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMaker.swift; path = Sources/ConstraintMaker.swift; sourceTree = "<group>"; };
+		853051E8EF47D485B54638999B8D9B02 /* ConstraintMakerExtendable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerExtendable.swift; path = Sources/ConstraintMakerExtendable.swift; sourceTree = "<group>"; };
+		86C2AA8294B23ECE1A2D73DB04630CAE /* FMResultSet.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMResultSet.m; path = src/fmdb/FMResultSet.m; sourceTree = "<group>"; };
+		87E4F73F5BB98D8C2393625112DEC286 /* UILayoutSupport+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UILayoutSupport+Extensions.swift"; path = "Sources/UILayoutSupport+Extensions.swift"; sourceTree = "<group>"; };
+		8D26ABE4C865C0E2B650A2C9B59D6CD2 /* MJExtension-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "MJExtension-Info.plist"; sourceTree = "<group>"; };
+		94240846D5582FB1D241209F0743C40E /* ConstraintLayoutGuide+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ConstraintLayoutGuide+Extensions.swift"; path = "Sources/ConstraintLayoutGuide+Extensions.swift"; sourceTree = "<group>"; };
+		96E05F80737722A949360B53F25726A9 /* ConstraintMakerPrioritizable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerPrioritizable.swift; path = Sources/ConstraintMakerPrioritizable.swift; sourceTree = "<group>"; };
+		979486118B3E90C08386079D57962701 /* SnapKit */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = SnapKit; path = SnapKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		97DAE0874D6EBBB9A6D4E231ADAFB17B /* MJExtension-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MJExtension-prefix.pch"; sourceTree = "<group>"; };
+		9A0266246C573C87C78CD428AA8FBC9E /* FMDB-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "FMDB-Info.plist"; sourceTree = "<group>"; };
+		9C1FBAE07E9DBC018A7FEACCA300E039 /* ConstraintMakerEditable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerEditable.swift; path = Sources/ConstraintMakerEditable.swift; sourceTree = "<group>"; };
+		9C58B0727AE39125AB37B335D46EB379 /* Constraint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Constraint.swift; path = Sources/Constraint.swift; sourceTree = "<group>"; };
+		9D2B365633D25EFED4C42861E3CDBCAB /* FMDB.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = FMDB.modulemap; sourceTree = "<group>"; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9EF7CCC721810E952523159F444FED47 /* SnapKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "SnapKit-Info.plist"; sourceTree = "<group>"; };
+		9FF55EAF965068BAE8572CC0258EF36D /* NSObject+MJCoding.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJCoding.m"; path = "MJExtension/NSObject+MJCoding.m"; sourceTree = "<group>"; };
+		A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = FMDB; path = FMDB.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3B2B5C98BC38682BFB4521D319582FF /* ConstraintLayoutGuideDSL.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintLayoutGuideDSL.swift; path = Sources/ConstraintLayoutGuideDSL.swift; sourceTree = "<group>"; };
+		A3FD2523FA620162A7AC0104DC3FC62B /* FMDatabasePool.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabasePool.h; path = src/fmdb/FMDatabasePool.h; sourceTree = "<group>"; };
+		A52D964063F98182F53E6C6D88ABED43 /* ConstraintView+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ConstraintView+Extensions.swift"; path = "Sources/ConstraintView+Extensions.swift"; sourceTree = "<group>"; };
+		A535FB6143626B3CB781423B78FBEA1F /* ConstraintRelation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintRelation.swift; path = Sources/ConstraintRelation.swift; sourceTree = "<group>"; };
+		A67B58CC1DF043538FB5352DADD6C5F1 /* SnapKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SnapKit.debug.xcconfig; sourceTree = "<group>"; };
+		AAFE4604FF1665FF89D4E2CA38AB42CE /* SnapKit-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SnapKit-umbrella.h"; sourceTree = "<group>"; };
+		AB248DA99998FB89BE614533F86BD049 /* ConstraintDirectionalInsetTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDirectionalInsetTarget.swift; path = Sources/ConstraintDirectionalInsetTarget.swift; sourceTree = "<group>"; };
 		AC37DD91F046AE3FF1EA1E0205F3FC9E /* Pods-VeepooBleSDKDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-VeepooBleSDKDemo.debug.xcconfig"; sourceTree = "<group>"; };
-		AD2D3FE3F54A341951B03B29F9367376 /* MJExtensionConst.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJExtensionConst.h; path = MJExtension/MJExtensionConst.h; sourceTree = "<group>"; };
+		AC83C312F073F6C32BDDB0C6ACB064B7 /* SnapKit-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "SnapKit-dummy.m"; sourceTree = "<group>"; };
+		AE25DBBF00E765AB31C8626F5C256F8A /* ConstraintRelatableTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintRelatableTarget.swift; path = Sources/ConstraintRelatableTarget.swift; sourceTree = "<group>"; };
+		AF2BCE0DF173A34C3CDC0A098BBB9209 /* ConstraintMakerRelatable+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ConstraintMakerRelatable+Extensions.swift"; path = "Sources/ConstraintMakerRelatable+Extensions.swift"; sourceTree = "<group>"; };
 		B11D5EDFD6BE4EAE0BF3B2E2D5F72C70 /* Pods-VeepooBleSDKDemo-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-VeepooBleSDKDemo-acknowledgements.markdown"; sourceTree = "<group>"; };
-		B456EC4E649DF1AEA7D24E3D4F5678FF /* MJExtension.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJExtension.h; path = MJExtension/MJExtension.h; sourceTree = "<group>"; };
-		B6760C0ACB103CA1CD48B9719BCA4688 /* Pods_VeepooBleSDKDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_VeepooBleSDKDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		BEE11EBBBE7EB8F9893B5CCF845AA97B /* NSObject+MJKeyValue.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJKeyValue.m"; path = "MJExtension/NSObject+MJKeyValue.m"; sourceTree = "<group>"; };
-		CA91D5756C16BCC79C080B00733C970E /* NSObject+MJClass.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJClass.h"; path = "MJExtension/NSObject+MJClass.h"; sourceTree = "<group>"; };
+		B6760C0ACB103CA1CD48B9719BCA4688 /* Pods-VeepooBleSDKDemo */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-VeepooBleSDKDemo"; path = Pods_VeepooBleSDKDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB966BC26DE8C755BCC8FF62C455FCED /* MJExtension-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MJExtension-umbrella.h"; sourceTree = "<group>"; };
+		BCE073AE1FE8115A41D7FF179EDF7D41 /* SnapKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SnapKit.release.xcconfig; sourceTree = "<group>"; };
+		C065FD94AEA36723776161B106A56F95 /* NSString+MJExtension.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSString+MJExtension.h"; path = "MJExtension/NSString+MJExtension.h"; sourceTree = "<group>"; };
+		C0B019630463987DF47037D6FF84E920 /* MJExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MJExtension.release.xcconfig; sourceTree = "<group>"; };
+		C46B1A124E79CB4CC8FDC36E30FDACB1 /* SnapKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SnapKit-prefix.pch"; sourceTree = "<group>"; };
+		C5ACECF4443378177AF619D7F1B56DF1 /* FMDatabaseQueue.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabaseQueue.h; path = src/fmdb/FMDatabaseQueue.h; sourceTree = "<group>"; };
+		C7AF89423BE598CB48BC9E24757CF966 /* ConstraintInsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintInsets.swift; path = Sources/ConstraintInsets.swift; sourceTree = "<group>"; };
+		CB447F03AAFDC10F6DF860029B0584EC /* LayoutConstraint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LayoutConstraint.swift; path = Sources/LayoutConstraint.swift; sourceTree = "<group>"; };
 		CD237AF18A7A18C3E7DEE41B4A6F2861 /* Pods-VeepooBleSDKDemo-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-VeepooBleSDKDemo-acknowledgements.plist"; sourceTree = "<group>"; };
-		CE4E360A89E97C49291AFC5F3E20662C /* FMDB.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDB.h; path = src/fmdb/FMDB.h; sourceTree = "<group>"; };
-		D0A29AA9B1F89A5FA37890CFE25729BA /* NSObject+MJClass.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJClass.m"; path = "MJExtension/NSObject+MJClass.m"; sourceTree = "<group>"; };
-		D1F71538AB189F687A69F5B4E691F5A3 /* FMDB.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FMDB.release.xcconfig; sourceTree = "<group>"; };
-		D5696AB88C84323CF3D3A667AC7DF2B0 /* FMDatabaseAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabaseAdditions.h; path = src/fmdb/FMDatabaseAdditions.h; sourceTree = "<group>"; };
-		D57D5EE174E9D40A2707E8D7B0FD136B /* NSObject+MJCoding.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSObject+MJCoding.m"; path = "MJExtension/NSObject+MJCoding.m"; sourceTree = "<group>"; };
+		D1E0B8470FA428328169386DEB7C37AF /* Typealiases.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Typealiases.swift; path = Sources/Typealiases.swift; sourceTree = "<group>"; };
+		D6066D7C4E20D8C4843C93D8DBD9332C /* NSString+MJExtension.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "NSString+MJExtension.m"; path = "MJExtension/NSString+MJExtension.m"; sourceTree = "<group>"; };
+		D7555D054DA11C4FACC413BBC7AFD6A8 /* MJExtension.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJExtension.h; path = MJExtension/MJExtension.h; sourceTree = "<group>"; };
 		D8EBEA1C2AB9019487AC5327E916ADD5 /* Pods-VeepooBleSDKDemo-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-VeepooBleSDKDemo-Info.plist"; sourceTree = "<group>"; };
-		DC3E22C5BCC8642C2FAE60E540947C4A /* NSObject+MJCoding.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJCoding.h"; path = "MJExtension/NSObject+MJCoding.h"; sourceTree = "<group>"; };
-		DD337269188350922C6035B8CC5268E1 /* FMDB.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FMDB.debug.xcconfig; sourceTree = "<group>"; };
-		DD3AE12EF1BF1B446F9EFA7858329DC3 /* FMDB-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "FMDB-dummy.m"; sourceTree = "<group>"; };
-		E4713CFAB6D46304FAD6BD2058A01752 /* FMResultSet.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMResultSet.h; path = src/fmdb/FMResultSet.h; sourceTree = "<group>"; };
+		D9C17AECF3BCD89DFD8BCD19E764016A /* Debugging.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Debugging.swift; path = Sources/Debugging.swift; sourceTree = "<group>"; };
+		DAD048DB88A49661AE22FB7719691832 /* MJProperty.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJProperty.h; path = MJExtension/MJProperty.h; sourceTree = "<group>"; };
+		DB2DD9038BE76DFCE9EDF27DE0203028 /* FMDatabaseAdditions.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FMDatabaseAdditions.h; path = src/fmdb/FMDatabaseAdditions.h; sourceTree = "<group>"; };
+		E1838B6925D988CF4D7DC6877FAFA2DC /* MJFoundation.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJFoundation.h; path = MJExtension/MJFoundation.h; sourceTree = "<group>"; };
+		E2A61DB4B482B2E35A86F04A76BA51DD /* ConstraintMakerFinalizable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerFinalizable.swift; path = Sources/ConstraintMakerFinalizable.swift; sourceTree = "<group>"; };
+		E4BF6F26F28241DEB3AC8942A42F0683 /* FMDB.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FMDB.release.xcconfig; sourceTree = "<group>"; };
+		E8D709BDF83B5132186367702F915298 /* NSObject+MJClass.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "NSObject+MJClass.h"; path = "MJExtension/NSObject+MJClass.h"; sourceTree = "<group>"; };
+		E966A0D8EA64F0FB4B7D36BF6D4CE514 /* ConstraintOffsetTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintOffsetTarget.swift; path = Sources/ConstraintOffsetTarget.swift; sourceTree = "<group>"; };
+		EA7505C3AD9D54EC6A6FC6D251180555 /* FMDB.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FMDB.debug.xcconfig; sourceTree = "<group>"; };
+		EAEB79E08AF3D4D0ABC7298532A5DB01 /* ConstraintPriority.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintPriority.swift; path = Sources/ConstraintPriority.swift; sourceTree = "<group>"; };
+		EE66B23C9DB86E26425BD372A1C5F567 /* MJExtensionConst.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJExtensionConst.h; path = MJExtension/MJExtensionConst.h; sourceTree = "<group>"; };
+		EE8F8A0684BF4F89A7E7ECA6EEE89A14 /* ConstraintAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintAttributes.swift; path = Sources/ConstraintAttributes.swift; sourceTree = "<group>"; };
+		EF2B0645C87E88E247B9245104CC4585 /* FMDatabasePool.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FMDatabasePool.m; path = src/fmdb/FMDatabasePool.m; sourceTree = "<group>"; };
+		F371E5699495244ADE8B5125B0D0EB72 /* FMDB-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "FMDB-prefix.pch"; sourceTree = "<group>"; };
+		F92EF91BD9B87D0CDBCD9DD464A0DF2F /* ConstraintConstantTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintConstantTarget.swift; path = Sources/ConstraintConstantTarget.swift; sourceTree = "<group>"; };
+		FA58FF97643856F4D22805C552B45CC0 /* MJPropertyType.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MJPropertyType.h; path = MJExtension/MJPropertyType.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		251BD557A93393A043CCE7AA77E190AE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EEE43217637134FDFD8615FF30D360C7 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6408377561498645368FDC991159A295 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B41EB0ACCF769907F266E258BA819A53 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		95AACD720EAA77D56F7401840BA71147 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B4139BCC0448E26C28E01950133EEDA0 /* Foundation.framework in Frameworks */,
+				F0D1839EBCA41DC4580670035F59D979 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,45 +243,65 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6344FCABCDE7C780A4ED8B3CE4D6B982 /* Foundation.framework in Frameworks */,
+				B7BC36F9B98B892E50D9AA47C3133F7F /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE9EA7815B821D63D19F3975FF8B84A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68FF28B713F542A94366D77849F1B153 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		046C02C60E946C0555299E732BD8E835 /* Pods */ = {
+		39CFCB15752B64CF79321A848F2DA43B /* SnapKit */ = {
 			isa = PBXGroup;
 			children = (
-				4B5C0C5FCAD36FEFB029F7E958CC9AB7 /* FMDB */,
-				83F075A19D67F2AE67C878E2FDD8D063 /* MJExtension */,
+				9C58B0727AE39125AB37B335D46EB379 /* Constraint.swift */,
+				EE8F8A0684BF4F89A7E7ECA6EEE89A14 /* ConstraintAttributes.swift */,
+				6693E6CF636BF686E188860DF9786394 /* ConstraintConfig.swift */,
+				F92EF91BD9B87D0CDBCD9DD464A0DF2F /* ConstraintConstantTarget.swift */,
+				19A4081C5588D03D170BDB519C06BFD8 /* ConstraintDescription.swift */,
+				2BC972096613DA7D227F535056642C59 /* ConstraintDirectionalInsets.swift */,
+				AB248DA99998FB89BE614533F86BD049 /* ConstraintDirectionalInsetTarget.swift */,
+				81F669EDDE84C031C27AE3CB5205865F /* ConstraintDSL.swift */,
+				C7AF89423BE598CB48BC9E24757CF966 /* ConstraintInsets.swift */,
+				26AD3D98805F150EB0EE2386C056D453 /* ConstraintInsetTarget.swift */,
+				33DC1CC51936E5379E7E6B9ACBE19EF1 /* ConstraintItem.swift */,
+				08EE71F76C8930E3AA4955AA0FEDB321 /* ConstraintLayoutGuide.swift */,
+				94240846D5582FB1D241209F0743C40E /* ConstraintLayoutGuide+Extensions.swift */,
+				A3B2B5C98BC38682BFB4521D319582FF /* ConstraintLayoutGuideDSL.swift */,
+				746A8AC0AC20E667BD10B4D52CAA8EB7 /* ConstraintLayoutSupport.swift */,
+				6FD85D1FE247B675E6C2D884CAB3FA29 /* ConstraintLayoutSupportDSL.swift */,
+				84F15696476DD0F63FACA6B64056CD47 /* ConstraintMaker.swift */,
+				9C1FBAE07E9DBC018A7FEACCA300E039 /* ConstraintMakerEditable.swift */,
+				853051E8EF47D485B54638999B8D9B02 /* ConstraintMakerExtendable.swift */,
+				E2A61DB4B482B2E35A86F04A76BA51DD /* ConstraintMakerFinalizable.swift */,
+				96E05F80737722A949360B53F25726A9 /* ConstraintMakerPrioritizable.swift */,
+				096AF3AA38D2AFE3726F235B9C958F29 /* ConstraintMakerRelatable.swift */,
+				AF2BCE0DF173A34C3CDC0A098BBB9209 /* ConstraintMakerRelatable+Extensions.swift */,
+				46422909542064A69F296F1AE71A614F /* ConstraintMultiplierTarget.swift */,
+				E966A0D8EA64F0FB4B7D36BF6D4CE514 /* ConstraintOffsetTarget.swift */,
+				EAEB79E08AF3D4D0ABC7298532A5DB01 /* ConstraintPriority.swift */,
+				217B6A52A139B414A5EAF15BB4BBB028 /* ConstraintPriorityTarget.swift */,
+				AE25DBBF00E765AB31C8626F5C256F8A /* ConstraintRelatableTarget.swift */,
+				A535FB6143626B3CB781423B78FBEA1F /* ConstraintRelation.swift */,
+				726F2B638BC4414AB7FB77BB70ACFCE6 /* ConstraintView.swift */,
+				A52D964063F98182F53E6C6D88ABED43 /* ConstraintView+Extensions.swift */,
+				7511C5FAB55B95400640CCFF0A374996 /* ConstraintViewDSL.swift */,
+				D9C17AECF3BCD89DFD8BCD19E764016A /* Debugging.swift */,
+				CB447F03AAFDC10F6DF860029B0584EC /* LayoutConstraint.swift */,
+				80ED9FE0A90888A71C098766E2B7F27F /* LayoutConstraintItem.swift */,
+				D1E0B8470FA428328169386DEB7C37AF /* Typealiases.swift */,
+				87E4F73F5BB98D8C2393625112DEC286 /* UILayoutSupport+Extensions.swift */,
+				827CE45F69686BF81D69B8708003A2C8 /* Support Files */,
 			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
-		11F71737436AD8234503051DC5AA8DF0 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB.framework */,
-				2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension.framework */,
-				B6760C0ACB103CA1CD48B9719BCA4688 /* Pods_VeepooBleSDKDemo.framework */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		334A26C0B02F74F237170F6BC9BE9B43 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				AB46AC76A086C7B6579F1F2F1B4A7652 /* MJExtension.modulemap */,
-				82A69B8FC3D1450FE163C6DEDDB56F71 /* MJExtension-dummy.m */,
-				54B512B98254AE4DAA9296CC3E3FF6AE /* MJExtension-Info.plist */,
-				48B5FEB6509844201783EC3D9DA1DEF1 /* MJExtension-prefix.pch */,
-				1BBCEA747363410B4B06B219AADE2819 /* MJExtension-umbrella.h */,
-				5A8BF182D8B1EBD231BF9FCCA398E2B8 /* MJExtension.debug.xcconfig */,
-				358F263AC710CA8E01DEB14FCD4331BE /* MJExtension.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/MJExtension";
+			name = SnapKit;
+			path = SnapKit;
 			sourceTree = "<group>";
 		};
 		47A617DD7D67FD6288618F20765C19DA /* Pods-VeepooBleSDKDemo */ = {
@@ -209,60 +321,121 @@
 			path = "Target Support Files/Pods-VeepooBleSDKDemo";
 			sourceTree = "<group>";
 		};
-		4B5C0C5FCAD36FEFB029F7E958CC9AB7 /* FMDB */ = {
+		613B3EB7E70E43DAF0103C1A7D56B021 /* standard */ = {
 			isa = PBXGroup;
 			children = (
-				5466FA72B80DBD902B8555DD42091EF7 /* standard */,
-				DB7B939A07F3976627002425DC2C13BE /* Support Files */,
-			);
-			path = FMDB;
-			sourceTree = "<group>";
-		};
-		5466FA72B80DBD902B8555DD42091EF7 /* standard */ = {
-			isa = PBXGroup;
-			children = (
-				07211D40E95E6CF4B7443AAAF8D0B18F /* FMDatabase.h */,
-				08A9C2C3331EE8473606985BF5793819 /* FMDatabase.m */,
-				D5696AB88C84323CF3D3A667AC7DF2B0 /* FMDatabaseAdditions.h */,
-				976C39BAAED423BD136F9084AB51E9E0 /* FMDatabaseAdditions.m */,
-				080479822C7152BF98D2D6681565968D /* FMDatabasePool.h */,
-				9CD2FD03D5213FFB04BCA688B5589CA6 /* FMDatabasePool.m */,
-				A308D2AA4119A37B963275D93EBCA2FD /* FMDatabaseQueue.h */,
-				4628217C271B0DEEAC03BB3277347CE8 /* FMDatabaseQueue.m */,
-				CE4E360A89E97C49291AFC5F3E20662C /* FMDB.h */,
-				E4713CFAB6D46304FAD6BD2058A01752 /* FMResultSet.h */,
-				0BEE482612ACB63C86DC3C040B8657E1 /* FMResultSet.m */,
+				70999AEE49FC855840BBA1BA1049F5BB /* FMDatabase.h */,
+				0E05D9F051B3A205608534E4690724BF /* FMDatabase.m */,
+				DB2DD9038BE76DFCE9EDF27DE0203028 /* FMDatabaseAdditions.h */,
+				2B6D2ABFCE0B0FC4F3FA3C768CE0D829 /* FMDatabaseAdditions.m */,
+				A3FD2523FA620162A7AC0104DC3FC62B /* FMDatabasePool.h */,
+				EF2B0645C87E88E247B9245104CC4585 /* FMDatabasePool.m */,
+				C5ACECF4443378177AF619D7F1B56DF1 /* FMDatabaseQueue.h */,
+				6F74043B96F47EF946246B1C4107796B /* FMDatabaseQueue.m */,
+				5C1B733348A77F4A1A9C87D444F447DE /* FMDB.h */,
+				3B124C3C721DF89A7E18558F818F045B /* FMResultSet.h */,
+				86C2AA8294B23ECE1A2D73DB04630CAE /* FMResultSet.m */,
 			);
 			name = standard;
 			sourceTree = "<group>";
 		};
-		83F075A19D67F2AE67C878E2FDD8D063 /* MJExtension */ = {
+		714F0B118F9C8158FDDE7E0949568A78 /* FMDB */ = {
 			isa = PBXGroup;
 			children = (
-				B456EC4E649DF1AEA7D24E3D4F5678FF /* MJExtension.h */,
-				AD2D3FE3F54A341951B03B29F9367376 /* MJExtensionConst.h */,
-				1FF8AE19332D26C41EAC9379978C41EB /* MJExtensionConst.m */,
-				2AA1D181B24560AE97C0B6847FDCDC54 /* MJFoundation.h */,
-				4E41FE46785ADB644C65483F4DF5929C /* MJFoundation.m */,
-				92456538ED53282E371F2AE0121C9301 /* MJProperty.h */,
-				6E6A2437A3C88F5BAAD480D30633A4A5 /* MJProperty.m */,
-				69C0A1B1ED0684E264370121369AF4E8 /* MJPropertyKey.h */,
-				96C09F4BB4CFD79723CD04FC6433332C /* MJPropertyKey.m */,
-				1F2599BF87BF0D4F97C540E767C598D0 /* MJPropertyType.h */,
-				026D8A48AA8FFFC5E9BCEE47B1C28AE7 /* MJPropertyType.m */,
-				CA91D5756C16BCC79C080B00733C970E /* NSObject+MJClass.h */,
-				D0A29AA9B1F89A5FA37890CFE25729BA /* NSObject+MJClass.m */,
-				DC3E22C5BCC8642C2FAE60E540947C4A /* NSObject+MJCoding.h */,
-				D57D5EE174E9D40A2707E8D7B0FD136B /* NSObject+MJCoding.m */,
-				5F37A3AB3252FCDEEAE4670BC052DDBF /* NSObject+MJKeyValue.h */,
-				BEE11EBBBE7EB8F9893B5CCF845AA97B /* NSObject+MJKeyValue.m */,
-				176BB1E1AD6D2718B09764B4004E0892 /* NSObject+MJProperty.h */,
-				10027E0CB2C91DB8A91F4555786FC9C5 /* NSObject+MJProperty.m */,
-				873B327294C80639A17CB5653D0FA2C9 /* NSString+MJExtension.h */,
-				219F20480BB2B48C536257B4904F72F3 /* NSString+MJExtension.m */,
-				334A26C0B02F74F237170F6BC9BE9B43 /* Support Files */,
+				613B3EB7E70E43DAF0103C1A7D56B021 /* standard */,
+				AC03640E0CBDA8F3CF3B088DB6533794 /* Support Files */,
 			);
+			name = FMDB;
+			path = FMDB;
+			sourceTree = "<group>";
+		};
+		7AECBA61365544F357B06DE1C8710425 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		827CE45F69686BF81D69B8708003A2C8 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				06EF06E352D7E1D6F1B1C3353ED0EF71 /* SnapKit.modulemap */,
+				AC83C312F073F6C32BDDB0C6ACB064B7 /* SnapKit-dummy.m */,
+				9EF7CCC721810E952523159F444FED47 /* SnapKit-Info.plist */,
+				C46B1A124E79CB4CC8FDC36E30FDACB1 /* SnapKit-prefix.pch */,
+				AAFE4604FF1665FF89D4E2CA38AB42CE /* SnapKit-umbrella.h */,
+				A67B58CC1DF043538FB5352DADD6C5F1 /* SnapKit.debug.xcconfig */,
+				BCE073AE1FE8115A41D7FF179EDF7D41 /* SnapKit.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/SnapKit";
+			sourceTree = "<group>";
+		};
+		93DC90FEBE8D98E094BCA4D32F79A9F8 /* MJExtension */ = {
+			isa = PBXGroup;
+			children = (
+				D7555D054DA11C4FACC413BBC7AFD6A8 /* MJExtension.h */,
+				EE66B23C9DB86E26425BD372A1C5F567 /* MJExtensionConst.h */,
+				7CBA0C5BA841AC570FEDD7325D3AE602 /* MJExtensionConst.m */,
+				E1838B6925D988CF4D7DC6877FAFA2DC /* MJFoundation.h */,
+				63D2447FCAD2165498F2E0E27C28C51D /* MJFoundation.m */,
+				DAD048DB88A49661AE22FB7719691832 /* MJProperty.h */,
+				7AA117A465708B855013026BE63ECED9 /* MJProperty.m */,
+				1CA07F3D85B21798F565615C11BB8AD9 /* MJPropertyKey.h */,
+				06229688A93E137C247E08568ACECE2C /* MJPropertyKey.m */,
+				FA58FF97643856F4D22805C552B45CC0 /* MJPropertyType.h */,
+				3F0EB4706D89A95F8FAB63D9FC723EB1 /* MJPropertyType.m */,
+				E8D709BDF83B5132186367702F915298 /* NSObject+MJClass.h */,
+				0F11FE9AC84F7ABF40DBEE79BA5C55FB /* NSObject+MJClass.m */,
+				0A6953A7290DBC760E90AC1E82B145DB /* NSObject+MJCoding.h */,
+				9FF55EAF965068BAE8572CC0258EF36D /* NSObject+MJCoding.m */,
+				311CA024A7FC25BC47AB9C8C5D00E06D /* NSObject+MJKeyValue.h */,
+				6978A4EA1B2D2EA776234A21A5ADB4FB /* NSObject+MJKeyValue.m */,
+				431311F2795D7B761001A45B4B520EEF /* NSObject+MJProperty.h */,
+				21322AC2823DD1E523E8A01D0225E145 /* NSObject+MJProperty.m */,
+				C065FD94AEA36723776161B106A56F95 /* NSString+MJExtension.h */,
+				D6066D7C4E20D8C4843C93D8DBD9332C /* NSString+MJExtension.m */,
+				FEC27B1E8B95B72AA3B61EDFF4C01176 /* Support Files */,
+			);
+			name = MJExtension;
 			path = MJExtension;
+			sourceTree = "<group>";
+		};
+		AC03640E0CBDA8F3CF3B088DB6533794 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				9D2B365633D25EFED4C42861E3CDBCAB /* FMDB.modulemap */,
+				235B6B01B11617DD2716A83259EE35FE /* FMDB-dummy.m */,
+				9A0266246C573C87C78CD428AA8FBC9E /* FMDB-Info.plist */,
+				F371E5699495244ADE8B5125B0D0EB72 /* FMDB-prefix.pch */,
+				32AD24D365E23B5C4230ECE5E1D46BED /* FMDB-umbrella.h */,
+				EA7505C3AD9D54EC6A6FC6D251180555 /* FMDB.debug.xcconfig */,
+				E4BF6F26F28241DEB3AC8942A42F0683 /* FMDB.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/FMDB";
+			sourceTree = "<group>";
+		};
+		B42B0DCC90B1F901877A258960079F6D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB */,
+				2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension */,
+				B6760C0ACB103CA1CD48B9719BCA4688 /* Pods-VeepooBleSDKDemo */,
+				979486118B3E90C08386079D57962701 /* SnapKit */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CC4D1D01817E11A81EEB5231897A342A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				714F0B118F9C8158FDDE7E0949568A78 /* FMDB */,
+				93DC90FEBE8D98E094BCA4D32F79A9F8 /* MJExtension */,
+				39CFCB15752B64CF79321A848F2DA43B /* SnapKit */,
+			);
+			name = Pods;
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -270,8 +443,8 @@
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
-				046C02C60E946C0555299E732BD8E835 /* Pods */,
-				11F71737436AD8234503051DC5AA8DF0 /* Products */,
+				CC4D1D01817E11A81EEB5231897A342A /* Pods */,
+				B42B0DCC90B1F901877A258960079F6D /* Products */,
 				F7E14A9E85A7ADC20DC29E1C6C9805DC /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
@@ -279,32 +452,9 @@
 		D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				E4801F62A6B08CD9B5410329F1A18FDE /* iOS */,
+				7AECBA61365544F357B06DE1C8710425 /* iOS */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		DB7B939A07F3976627002425DC2C13BE /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				5645651E3CB5FEC1721308B20B77DA2B /* FMDB.modulemap */,
-				DD3AE12EF1BF1B446F9EFA7858329DC3 /* FMDB-dummy.m */,
-				5EE6F0E81A5F94309B9AAE2582AE005F /* FMDB-Info.plist */,
-				498B312D18D7CD3A31E892A0D81BF365 /* FMDB-prefix.pch */,
-				95D92A35DA9DE00AA5037F9A7A2F70E8 /* FMDB-umbrella.h */,
-				DD337269188350922C6035B8CC5268E1 /* FMDB.debug.xcconfig */,
-				D1F71538AB189F687A69F5B4E691F5A3 /* FMDB.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/FMDB";
-			sourceTree = "<group>";
-		};
-		E4801F62A6B08CD9B5410329F1A18FDE /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */,
-			);
-			name = iOS;
 			sourceTree = "<group>";
 		};
 		F7E14A9E85A7ADC20DC29E1C6C9805DC /* Targets Support Files */ = {
@@ -315,17 +465,24 @@
 			name = "Targets Support Files";
 			sourceTree = "<group>";
 		};
+		FEC27B1E8B95B72AA3B61EDFF4C01176 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				7084364E852488950EE0DC14B8F91054 /* MJExtension.modulemap */,
+				0E7AED857250CEFBD85DEEAF771E678E /* MJExtension-dummy.m */,
+				8D26ABE4C865C0E2B650A2C9B59D6CD2 /* MJExtension-Info.plist */,
+				97DAE0874D6EBBB9A6D4E231ADAFB17B /* MJExtension-prefix.pch */,
+				BB966BC26DE8C755BCC8FF62C455FCED /* MJExtension-umbrella.h */,
+				62EF6641ACFC60303391C1F0C2F7F232 /* MJExtension.debug.xcconfig */,
+				C0B019630463987DF47037D6FF84E920 /* MJExtension.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/MJExtension";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		24E66D44DF1000A3DE43FBCA1E62D85C /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				D0C0DACCD7C986549D4D1FA9F2C8913A /* Pods-VeepooBleSDKDemo-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		3734498E0355B95EE851F5120B6E34A8 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -359,9 +516,43 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		878258E2AF40F19E7B8456E944465482 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1BEC2CB950AC6CB5CB16FE696631518C /* SnapKit-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9CB3D963B6722F44AE0999A469F08E62 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F029EC7FA3BE9D9F5B088A6E1D82C7D8 /* Pods-VeepooBleSDKDemo-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
+		19622742EBA51E823D6DAE3F8CDBFAD4 /* SnapKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9823CAF125B32488BD537CC763C5292 /* Build configuration list for PBXNativeTarget "SnapKit" */;
+			buildPhases = (
+				878258E2AF40F19E7B8456E944465482 /* Headers */,
+				999E67DEAE136C6148DE887F3AE19712 /* Sources */,
+				251BD557A93393A043CCE7AA77E190AE /* Frameworks */,
+				7074D234F8C3CBF3DB6FEC821A7E7556 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SnapKit;
+			productName = SnapKit;
+			productReference = 979486118B3E90C08386079D57962701 /* SnapKit */;
+			productType = "com.apple.product-type.framework";
+		};
 		4D3BA58D0583DF37575CACAB3DDADC85 /* MJExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2681B5BB441E725A4452CED0ED220E3B /* Build configuration list for PBXNativeTarget "MJExtension" */;
@@ -377,27 +568,28 @@
 			);
 			name = MJExtension;
 			productName = MJExtension;
-			productReference = 2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension.framework */;
+			productReference = 2B276B0A79173A1D6E83C9B4FB9A4A57 /* MJExtension */;
 			productType = "com.apple.product-type.framework";
 		};
 		557668A3379B311358B6E58E0D578D9B /* Pods-VeepooBleSDKDemo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C3262C9F0A87765924F4AFC669ECDBE5 /* Build configuration list for PBXNativeTarget "Pods-VeepooBleSDKDemo" */;
+			buildConfigurationList = 3EA4C7B87B77A049CAA8338354F1739F /* Build configuration list for PBXNativeTarget "Pods-VeepooBleSDKDemo" */;
 			buildPhases = (
-				24E66D44DF1000A3DE43FBCA1E62D85C /* Headers */,
-				6058403C19F840CADDC9C23CFF27C82F /* Sources */,
-				95AACD720EAA77D56F7401840BA71147 /* Frameworks */,
-				0EF1DAFD067BDCEC1FAFA1479A882263 /* Resources */,
+				9CB3D963B6722F44AE0999A469F08E62 /* Headers */,
+				6BC36E46E7948E527B2151265E785663 /* Sources */,
+				DE9EA7815B821D63D19F3975FF8B84A4 /* Frameworks */,
+				55B369B272DF570D587C4BB81ADAD08B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				8A4A55B6327D70D7232090C039607595 /* PBXTargetDependency */,
-				FB3EBCD11FB8DA7E5C9F16C7008C641F /* PBXTargetDependency */,
+				B7227086B13E56C2863C074386BCB9E8 /* PBXTargetDependency */,
+				2B22ACEC82784A79841933AF2DC88FE2 /* PBXTargetDependency */,
+				CB512F7058EFC8507E77F684E6C7D762 /* PBXTargetDependency */,
 			);
 			name = "Pods-VeepooBleSDKDemo";
 			productName = Pods_VeepooBleSDKDemo;
-			productReference = B6760C0ACB103CA1CD48B9719BCA4688 /* Pods_VeepooBleSDKDemo.framework */;
+			productReference = B6760C0ACB103CA1CD48B9719BCA4688 /* Pods-VeepooBleSDKDemo */;
 			productType = "com.apple.product-type.framework";
 		};
 		8592E0E389D40AC17881400ADC67ABC0 /* FMDB */ = {
@@ -415,7 +607,7 @@
 			);
 			name = FMDB;
 			productName = FMDB;
-			productReference = A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB.framework */;
+			productReference = A3A80BA70CFB7F75C5391BEBBBA8C9DA /* FMDB */;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
@@ -436,13 +628,16 @@
 				en,
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
-			productRefGroup = 11F71737436AD8234503051DC5AA8DF0 /* Products */;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = B42B0DCC90B1F901877A258960079F6D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8592E0E389D40AC17881400ADC67ABC0 /* FMDB */,
 				4D3BA58D0583DF37575CACAB3DDADC85 /* MJExtension */,
 				557668A3379B311358B6E58E0D578D9B /* Pods-VeepooBleSDKDemo */,
+				19622742EBA51E823D6DAE3F8CDBFAD4 /* SnapKit */,
 			);
 		};
 /* End PBXProject section */
@@ -455,7 +650,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		0EF1DAFD067BDCEC1FAFA1479A882263 /* Resources */ = {
+		55B369B272DF570D587C4BB81ADAD08B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -469,14 +664,66 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7074D234F8C3CBF3DB6FEC821A7E7556 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		6058403C19F840CADDC9C23CFF27C82F /* Sources */ = {
+		6BC36E46E7948E527B2151265E785663 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2B23C426118B178AD4290142E5AEF811 /* Pods-VeepooBleSDKDemo-dummy.m in Sources */,
+				28072E7869C2B681C6034348E17D6C26 /* Pods-VeepooBleSDKDemo-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		999E67DEAE136C6148DE887F3AE19712 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B348B4583DF71160FF37168C1973A778 /* Constraint.swift in Sources */,
+				D6E94B6D1629146FF5EFFB9EA01FB7AE /* ConstraintAttributes.swift in Sources */,
+				EC7215177F5D8266143580AFB9AFDB07 /* ConstraintConfig.swift in Sources */,
+				8FC3018F3BE0FE96AA5717BD0E0BA53E /* ConstraintConstantTarget.swift in Sources */,
+				4F5D0D5A3C67274E6ED789FEFCA4BCD4 /* ConstraintDescription.swift in Sources */,
+				2E2DE357F83C288ED2AC6FA9CCCBC0F6 /* ConstraintDirectionalInsets.swift in Sources */,
+				170F42F246537BCE20A4375111E5E156 /* ConstraintDirectionalInsetTarget.swift in Sources */,
+				DAD916F0D647EA2AFD6FD8F9BD4CBFFC /* ConstraintDSL.swift in Sources */,
+				865C28AE09B6BA459C1202E2577762AE /* ConstraintInsets.swift in Sources */,
+				5168D44DF080951F61A7DA9D0442885E /* ConstraintInsetTarget.swift in Sources */,
+				C8A1FC6BB45E716E4FE6603F1D55C725 /* ConstraintItem.swift in Sources */,
+				8FD7AE5EE36CEAEAE366E2DCCE2A260A /* ConstraintLayoutGuide.swift in Sources */,
+				764EC73A8367B30EDC9C9CA0C9FC9F7E /* ConstraintLayoutGuide+Extensions.swift in Sources */,
+				8915C10368B7024103B75A5220ADBD6C /* ConstraintLayoutGuideDSL.swift in Sources */,
+				EAEEC4A6ABB4CA930A8EE93370231B04 /* ConstraintLayoutSupport.swift in Sources */,
+				FBC5863E865CCC65029E8A71677160C9 /* ConstraintLayoutSupportDSL.swift in Sources */,
+				F3BFE2670A1DF08FAB318D5694DE00B4 /* ConstraintMaker.swift in Sources */,
+				9EFEA7BB9D711A84722221899CAA6BBC /* ConstraintMakerEditable.swift in Sources */,
+				2D6DB69B85E9FCADA93BCAB8A2F0F4AD /* ConstraintMakerExtendable.swift in Sources */,
+				760DFBAC0CB5C22ABDC8C70C53C5081B /* ConstraintMakerFinalizable.swift in Sources */,
+				C29021B3EE37E11C1C9918A98845B9FA /* ConstraintMakerPrioritizable.swift in Sources */,
+				9A3F10F1FCA29CC49F9C5941A49EC7C2 /* ConstraintMakerRelatable.swift in Sources */,
+				52076D385B3223B488596AB32082FD42 /* ConstraintMakerRelatable+Extensions.swift in Sources */,
+				D4216AA52E505FC79211F5D68C117A08 /* ConstraintMultiplierTarget.swift in Sources */,
+				889EC03F61DB019F3A560DC3E9B507B9 /* ConstraintOffsetTarget.swift in Sources */,
+				C080CEB67AF68004A94439C4AA5DAAE8 /* ConstraintPriority.swift in Sources */,
+				0F400950234FFBFC9B65982BAA2A64EC /* ConstraintPriorityTarget.swift in Sources */,
+				7D9D7292BDD4DE452AA91BA5BADC351B /* ConstraintRelatableTarget.swift in Sources */,
+				F951854161745E08D24CF9737B740C1C /* ConstraintRelation.swift in Sources */,
+				ADEFAE997CA363D5D67ED180F20A1B56 /* ConstraintView.swift in Sources */,
+				3FFA3134DCCF9A2D213612F07374D3F5 /* ConstraintView+Extensions.swift in Sources */,
+				01171E0FE48D186A6DC09D7AE0355A81 /* ConstraintViewDSL.swift in Sources */,
+				523AF04B726E1996CFC31A9A7DFD0E79 /* Debugging.swift in Sources */,
+				1EC5818112422B6CC1D6F87906BA6186 /* LayoutConstraint.swift in Sources */,
+				4F634689BE2B27352FE92383B024BF57 /* LayoutConstraintItem.swift in Sources */,
+				B66A0634683451B561839AEA57D02A51 /* SnapKit-dummy.m in Sources */,
+				026ED8EA1DF19196A7FB0CF05EA1FE33 /* Typealiases.swift in Sources */,
+				B849704FA7AD941C66B25B1BCD879673 /* UILayoutSupport+Extensions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -514,22 +761,64 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		8A4A55B6327D70D7232090C039607595 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = FMDB;
-			target = 8592E0E389D40AC17881400ADC67ABC0 /* FMDB */;
-			targetProxy = DCE2B91E1714B4BC63BD4097B0AC36DC /* PBXContainerItemProxy */;
-		};
-		FB3EBCD11FB8DA7E5C9F16C7008C641F /* PBXTargetDependency */ = {
+		2B22ACEC82784A79841933AF2DC88FE2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = MJExtension;
 			target = 4D3BA58D0583DF37575CACAB3DDADC85 /* MJExtension */;
-			targetProxy = 52ED6AA286AF8D945B123312540BA265 /* PBXContainerItemProxy */;
+			targetProxy = 3C2220E1B63E3B7800B9513F3C99D081 /* PBXContainerItemProxy */;
+		};
+		B7227086B13E56C2863C074386BCB9E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FMDB;
+			target = 8592E0E389D40AC17881400ADC67ABC0 /* FMDB */;
+			targetProxy = F5DDB9950581DBAD717848DF72D840BE /* PBXContainerItemProxy */;
+		};
+		CB512F7058EFC8507E77F684E6C7D762 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SnapKit;
+			target = 19622742EBA51E823D6DAE3F8CDBFAD4 /* SnapKit */;
+			targetProxy = 7CA599BC22D24824AA6E6C643A0D8403 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		00EA796512BFA18EA629BBFBA1E82774 /* Debug */ = {
+		09B67A76AA510F21BB3992DEF915ED45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0B019630463987DF47037D6FF84E920 /* MJExtension.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/MJExtension/MJExtension-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/MJExtension/MJExtension-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MJExtension/MJExtension.modulemap";
+				PRODUCT_MODULE_NAME = MJExtension;
+				PRODUCT_NAME = MJExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		2BBD7A65D4BF6D8D69C989AB26E5054A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = AC37DD91F046AE3FF1EA1E0205F3FC9E /* Pods-VeepooBleSDKDemo.debug.xcconfig */;
 			buildSettings = {
@@ -565,45 +854,9 @@
 			};
 			name = Debug;
 		};
-		09B67A76AA510F21BB3992DEF915ED45 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 358F263AC710CA8E01DEB14FCD4331BE /* MJExtension.release.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/MJExtension/MJExtension-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/MJExtension/MJExtension-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/MJExtension/MJExtension.modulemap";
-				PRODUCT_MODULE_NAME = MJExtension;
-				PRODUCT_NAME = MJExtension;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
 		3034E4CCE83CB372FAE0CDE2227F48A8 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D1F71538AB189F687A69F5B4E691F5A3 /* FMDB.release.xcconfig */;
+			baseConfigurationReference = E4BF6F26F28241DEB3AC8942A42F0683 /* FMDB.release.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -637,11 +890,10 @@
 			};
 			name = Release;
 		};
-		3C80D3ECE4DF6CB9950A14DC941BE806 /* Release */ = {
+		30DE5730E9F478CBB3BAC7C69DF9A16F /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7ADCE9B945D47CC3EAF66469AB16B4AC /* Pods-VeepooBleSDKDemo.release.xcconfig */;
+			baseConfigurationReference = A67B58CC1DF043538FB5352DADD6C5F1 /* SnapKit.debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -654,19 +906,56 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				ENABLE_MODULE_VERIFIER = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				INFOPLIST_FILE = "Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo-Info.plist";
+				GCC_PREFIX_HEADER = "Target Support Files/SnapKit/SnapKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/SnapKit/SnapKit-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				MODULEMAP_FILE = "Target Support Files/SnapKit/SnapKit.modulemap";
+				PRODUCT_MODULE_NAME = SnapKit;
+				PRODUCT_NAME = SnapKit;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		6BB722B4F8E4FCFBF9BAC53CC43CEDBA /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BCE073AE1FE8115A41D7FF179EDF7D41 /* SnapKit.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/SnapKit/SnapKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/SnapKit/SnapKit-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/SnapKit/SnapKit.modulemap";
+				PRODUCT_MODULE_NAME = SnapKit;
+				PRODUCT_NAME = SnapKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -676,7 +965,7 @@
 		};
 		83ADCAEFDA7DB253F988D09EC8A5D2B6 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5A8BF182D8B1EBD231BF9FCCA398E2B8 /* MJExtension.debug.xcconfig */;
+			baseConfigurationReference = 62EF6641ACFC60303391C1F0C2F7F232 /* MJExtension.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -709,68 +998,7 @@
 			};
 			name = Debug;
 		};
-		903A0004D3E6651EFD5D2E16214D101B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"POD_CONFIGURATION_RELEASE=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_INSTALLED_PRODUCT = NO;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
-				SWIFT_VERSION = 5.0;
-				SYMROOT = "${SRCROOT}/../build";
-			};
-			name = Release;
-		};
-		B4EFE046ACF8F37157F6E322C7FCFC28 /* Debug */ = {
+		90D4D09BCB6A4660E43ACBE9ECB6FE9A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -823,7 +1051,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -836,9 +1064,108 @@
 			};
 			name = Debug;
 		};
+		9553C89E183877A5CB2F3C6801BEC129 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		B9F85DEB4DA3318D9F40BDF9BAD9AF0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7ADCE9B945D47CC3EAF66469AB16B4AC /* Pods-VeepooBleSDKDemo.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = "Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		E4ED6D17058FF83AA2C0D214E32B9041 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = DD337269188350922C6035B8CC5268E1 /* FMDB.debug.xcconfig */;
+			baseConfigurationReference = EA7505C3AD9D54EC6A6FC6D251180555 /* FMDB.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -883,20 +1210,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
+		3EA4C7B87B77A049CAA8338354F1739F /* Build configuration list for PBXNativeTarget "Pods-VeepooBleSDKDemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				B4EFE046ACF8F37157F6E322C7FCFC28 /* Debug */,
-				903A0004D3E6651EFD5D2E16214D101B /* Release */,
+				2BBD7A65D4BF6D8D69C989AB26E5054A /* Debug */,
+				B9F85DEB4DA3318D9F40BDF9BAD9AF0F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C3262C9F0A87765924F4AFC669ECDBE5 /* Build configuration list for PBXNativeTarget "Pods-VeepooBleSDKDemo" */ = {
+		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				00EA796512BFA18EA629BBFBA1E82774 /* Debug */,
-				3C80D3ECE4DF6CB9950A14DC941BE806 /* Release */,
+				90D4D09BCB6A4660E43ACBE9ECB6FE9A /* Debug */,
+				9553C89E183877A5CB2F3C6801BEC129 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9823CAF125B32488BD537CC763C5292 /* Build configuration list for PBXNativeTarget "SnapKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30DE5730E9F478CBB3BAC7C69DF9A16F /* Debug */,
+				6BB722B4F8E4FCFBF9BAC53CC43CEDBA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

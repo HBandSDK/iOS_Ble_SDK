@@ -763,6 +763,9 @@
 /// @param block 回调函数
 - (void)veepooSDKReadConnectedPeripheralRSSIValue:(VPReadRSSIBlock)block;
 
+/// 清除事件，SDK内部调用（自内部SDK合并新增，V3子类override用）
+- (void)clean;
+
 #pragma mark - 设置功能的有无, 特殊开发者使用
 - (void)veepooSDKSettingFunction:(VPOperationFuctionType)fuctionType settingType:(VPOperationType)settingType result:(void(^)(VPSettingFunctionCompleteState settingState))settingResult;
 

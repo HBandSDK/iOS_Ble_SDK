@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.2.3 effective-4.1.50 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
-// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 4 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name VeepooBleSDK
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+// swift-compiler-version: Apple Swift version 6.4 effective-4.1.50 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 4 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name VeepooBleSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
 import CommonCrypto
 import CoreBluetooth
 import Foundation
@@ -16,35 +16,35 @@ import os
 @objc public protocol VPHZKDFUManagerDelegate {
   @objc func zkOtaStatusReady()
   @objc func zkOtaStatusStart()
-  @objc func zkOtaStatusUpdating(progress: Swift.UInt)
+  @objc func zkOtaStatusUpdating(progress: Swift::UInt)
   @objc func zkOtaStatuSuccess()
-  @objc func zkOtaStatusFail(errorCode: Swift.Int)
+  @objc func zkOtaStatusFail(errorCode: Swift::Int)
 }
-@objc public class VPHZKDFUManager : ObjectiveC.NSObject {
-  @objc weak public var delegate: (any VeepooBleSDK.VPHZKDFUManagerDelegate)?
-  @objc required public init(peripheral: CoreBluetooth.CBPeripheral)
-  @objc public func setFileInfo(_ filePath: Foundation.URL)
+@objc public class VPHZKDFUManager : ObjectiveC::NSObject {
+  @objc weak public var delegate: (any VeepooBleSDK::VPHZKDFUManagerDelegate)?
+  @objc required public init(peripheral: CoreBluetooth::CBPeripheral)
+  @objc public func setFileInfo(_ filePath: Foundation::URL)
   @objc public func enterDfu()
   @objc public func zkDeinitialize()
   @objc deinit
 }
-extension VeepooBleSDK.VPHZKDFUManager {
-  public func onStatusChanged(_ status: VeepooBleSDK.OtaStatus)
-  public func onError(errorCode: Swift.Int)
-  public func onReceiveVersion(_ version: Swift.UInt16)
-  public func onReceiveTWSInfo(isTWS: Swift.Bool, isTWSConnected: Swift.Bool)
-  public func onReceiveChannel(_ isLeftChannel: Swift.Bool)
+extension VeepooBleSDK::VPHZKDFUManager {
+  public func onStatusChanged(_ status: VeepooBleSDK::OtaStatus)
+  public func onError(errorCode: Swift::Int)
+  public func onReceiveVersion(_ version: Swift::UInt16)
+  public func onReceiveTWSInfo(isTWS: Swift::Bool, isTWSConnected: Swift::Bool)
+  public func onReceiveChannel(_ isLeftChannel: Swift::Bool)
 }
-extension VeepooBleSDK.VPHZKDFUManager {
-  public func sendData(_ data: Foundation.Data)
+extension VeepooBleSDK::VPHZKDFUManager {
+  public func sendData(_ data: Foundation::Data)
 }
 public enum OtaStatus {
   case OtaStatusReady
   case OtaStatusStart
-  case OtaStatusUpdating(Swift.Int)
+  case OtaStatusUpdating(Swift::Int)
   case OtaStatusPause
   case OtaStatusContinue
   case OtaStatuSuccess
   case OtaStatusWaitFinish
-  case OtaStatusFail(Swift.Int)
+  case OtaStatusFail(Swift::Int)
 }

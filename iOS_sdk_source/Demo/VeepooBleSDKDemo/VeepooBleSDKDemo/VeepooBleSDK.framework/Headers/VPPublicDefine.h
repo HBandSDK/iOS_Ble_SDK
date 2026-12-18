@@ -277,6 +277,18 @@ typedef NS_ENUM(NSInteger,VPTestECGState) {//测试ECG过程中的状态变化
     VPTestECGStateFailure,              //测试失败
     VPTestECGStateComplete,             //测试已经完成
     VPTestECGStateNoFunction,           //设备没有此功能
+    VPTestECGStateFrequency = 8,        //返回了波形频率（内部SDK原插入为1，为保持既有成员值不变按三禁末尾追加）
+};
+
+typedef NS_ENUM(NSInteger, VPTestPTTState) {//测试PTT过程中的状态变化（自内部SDK合并新增，2.2.118.0）
+    VPTestPTTStateStart = 0,            //开始检测PTT，还没有测出结果
+    VPTestPTTStateFrequency = 1,        //返回了波形频率
+    VPTestPTTStateTesting = 2,          //正在检测PTT，已经测出心率值
+    VPTestPTTStateNotLead = 3,          //导联脱落
+    VPTestPTTStateDeviceBusy = 4,       //设备正忙不能测试了，测试已经结束
+    VPTestPTTStateOver = 5,             //测试正常结束，人为结束
+    VPTestPTTStateComplete = 6,         //测试已经完成，有诊断
+    VPTestPTTStateNoFunction = 7,       //设备没有此功能
 };
 
 typedef NS_OPTIONS(NSUInteger, VPManualTestDataType) {

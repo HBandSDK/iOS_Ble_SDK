@@ -37,6 +37,8 @@
 | 1.3.2 | 新增佩戴方式和马达震动强度设置接口，自动测量里新增跌倒监测和低氧提醒 | 2026.10.27 |
 | 1.3.3 | 新增ZT79定制游戏控制接口 | 2026.11.06 |
 | 1.3.4 | 新增自定义协议数据接口 | 2026.11.12 |
+| 1.3.5 | 新增恢复出厂、复位与关机接口                             | 2026.12.07 |
+| 1.3.6 | 新增V3设备数据读取（VPPeripheralV3Manage）接口            | 2026.12.16 |
 
 # SDK初始化
 
@@ -9557,3 +9559,854 @@ peripheralManage?.veepooSDKSetCustomDataADCNotify(true)
 
 // 5. SDK 无超时重试机制，建议自行添加超时兜底（如 10 秒未收到应答按失败处理）
 ```
+# 恢复出厂、复位与关机
+
+### 类名
+
+VPPeripheralBaseManage
+
+### 接口
+
+```objective-c
+//恢复出厂 清除数据，清除数据后手环会自动关机，不能监听是否清除成功，关机后会与App断开连接
+- (void)veepooSDKClearDeviceData;
+```
+
+```objective-c
+//复位，设备会重新冷启动一遍，数据不会丢失。会与App断开连接
+- (void)veepooSDKResetDeviceData;
+```
+
+```objective-c
+// 关机
+- (void)veepooSDKPowerOffDevice;
+```
+
+# V3 数据读取（VPPeripheralV3Manage）
+
+### 前提
+
+需要 V3 协议设备支持。SDK 连接设备后默认使用 `VPPeripheralManage`，不会自动切换到 V3 管理器；使用 V3 数据读取接口前，必须先按下节说明切换管理器并迁移设备上下文。
+
+### 类名
+
+`VPPeripheralV3Manage`（`VPPeripheralBaseManage` 子类，通过 `shareVPPeripheralManager` 获取单例），可参考 Demo 中 `VPV3DataReadController` 的实现
+
+### 管理器切换与还原
+
+进入 V3 数据读取页时切换到 V3 管理器（`previousManage` 为页面持有的原管理器引用）：
+
+```swift
+guard let central = VPBleCentralManage.sharedBleManager() else { return }
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+if central.peripheralManage !== v3 {
+    previousManage = central.peripheralManage
+    central.peripheralManage = v3
+}
+// V3 共享实例不带连接状态，必须迁移 peripheralModel 并把 CBPeripheral.delegate 指向 V3 管理器，
+// 否则 readTempData 会立即回调失败、其余读取链写入空外设而永无回调
+v3.peripheralModel = central.peripheralModel
+central.peripheralModel?.peripheral.delegate = v3
+```
+
+退出 V3 数据读取页时还原默认管理器并归还设备：
+
+```swift
+guard let central = VPBleCentralManage.sharedBleManager() else { return }
+guard let restore = previousManage ?? VPPeripheralManage.shareVPPeripheralManager() else { return }
+central.peripheralManage = restore
+restore.peripheralModel = central.peripheralModel
+central.peripheralModel?.peripheral.delegate = restore
+```
+
+## 读取流程与通用状态说明
+
+N 值根据设备的存储空间决定（`peripheralModel.saveDays`），一般为 3。
+
+日常数据全量读取流程：
+
+`[N天睡眠]` -> `[N天日常数据]` -> `[单独的N天体温数据]` -> `[运动数据]` -> `[设备离线ECG]` -> `[设备离线身体成分]`
+
+日常数据增量读取流程：
+
+`[当天睡眠]` -> `[当天日常数据]` -> `[当天体温数据]` -> `[运动CRC]` -> `[运动数据]`
+
+建议宿主在本地数据库中记录当前用户的数据同步情况，按设备支持存储的天数 N 逐天检查是否已同步；非当天的数据以 position 是否读满 288 判断是否完整。
+
+睡眠、日常、体温等读取回调共用的状态枚举：
+
+VPDeviceDataSyncState
+
+| 参数 | 参数类型 | 备注 |
+| --- | --- | --- |
+| VPDeviceDataSyncStateIdle | VPDeviceDataSyncState | 空闲 |
+| VPDeviceDataSyncStateReading | VPDeviceDataSyncState | 读取中 |
+| VPDeviceDataSyncStateSuccess | VPDeviceDataSyncState | 成功 |
+| VPDeviceDataSyncStateFailure | VPDeviceDataSyncState | 失败 |
+| VPDeviceDataSyncStateTimeout | VPDeviceDataSyncState | 超时 |
+
+## 读取实时运动数据
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取实时运动数据
+/// - Parameters:
+///   - day: 日期 0 表示今天、1表示昨天
+///   - result: 结果回调
+- (void)readSportData:(uint8_t)day result:(VPSportBlock)result;
+```
+
+### 参数解释
+
+VPSportBlock：`(uint8_t day, VPDailySportModel * _Nullable)`，day 为请求的日期，模型为当天运动汇总数据
+
+VPDailySportModel
+
+| 参数 | 参数类型 | 备注 |
+| --- | --- | --- |
+| step | uint32_t | 步数 |
+| dis | double | 距离，单位km |
+| cal | double | 卡路里，单位kcal |
+
+### 示例代码
+
+```swift
+/// 读取今天的实时运动数据
+VPPeripheralV3Manage.shareVPPeripheralManager().readSportData(0) { day, sport in
+    if let sport = sport {
+        print("day:\(day) 步数:\(sport.step) 距离:\(sport.dis)km 卡路里:\(sport.cal)kcal")
+    }
+}
+```
+
+## 读取睡眠数据
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取睡眠数据
+/// - Parameters:
+///   - day: 日期 0 表示今天、1表示昨天
+///   - result: 结果回调
+- (void)readSleepData:(uint8_t)day result:(VPSleepsResultBlock)result;
+```
+
+### 参数解释
+
+VPSleepsResultBlock：`(VPDeviceDataSyncState, NSArray<VPAccurateSleepModel *> * _Nullable)`，状态见上方通用状态说明；`VPAccurateSleepModel` 字段参见「获取某一天的精准睡眠数据」章节
+
+### 示例代码
+
+```swift
+/// 读取今天的睡眠数据
+VPPeripheralV3Manage.shareVPPeripheralManager().readSleepData(0) { state, sleeps in
+    if state == .success, let sleeps = sleeps {
+        print("睡眠数据 \(sleeps.count) 条")
+    }
+}
+```
+
+## 读取日常数据
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取日常数据 - 5分钟一块
+/// - Parameters:
+///   - day: 日期 0 表示今天、1表示昨天
+///   - position: 读取的位置，从1开始，一天最大288
+///   - progress: 每天的单独进度 0%~100%，总进度可以根据最大的可读取天数按比例划分
+///   - result: 结果回调
+- (void)readDailyData:(uint8_t)day
+             position:(uint16_t)position
+             progress:(VPProgressBlock)progress
+               result:(VPDailysResultBlock)result;
+```
+
+### 参数解释
+
+VPProgressBlock：`(uint8_t day, double progress)`，day 为正在读取的日期，progress 为该天的单独进度（0%~100%）
+
+VPDailysResultBlock：`(VPDeviceDataSyncState, VPDailyDataModel * _Nullable)`，状态见上方通用状态说明
+
+VPDailyDataModel
+
+```
+@interface VPDailyDataModel : NSObject
+
+/// 设备mac地址
+@property (nonatomic, copy) NSString *mac;
+/// 数据日期 yyyy-MM-dd
+@property (nonatomic, copy) NSString *date;
+/// 本次读取结束时的位置，5分钟一块，一天最大288（读到288表示当天数据已完整，可作为下次增量读取的起点）
+@property (nonatomic, assign) uint16_t position;
+/// 当天运动汇总数据
+@property (nonatomic, strong) VPDailySportModel *sport;
+/// 5分钟粒度数据数组
+@property (nonatomic, strong) NSArray<VPDailyFiveModel *> *fiveArray;
+
+@end
+```
+
+VPDailyFiveModel（五分钟粒度数据，各数组为该5分钟内的采样数据）
+
+```
+@interface VPDailyFiveModel : NSObject
+
+/// 数据时间点，当天0点起的分钟数（5分钟对齐），0xFFFF为无效
+@property (nonatomic, assign) uint16_t time;
+/// 步数
+@property (nonatomic, assign) uint16_t step;
+/// 运动量
+@property (nonatomic, assign) uint16_t sport;
+/// 距离，单位km
+@property (nonatomic, assign) double dis;
+/// 卡路里，单位kcal
+@property (nonatomic, assign) double cal;
+/// 姿态状态
+@property (nonatomic, assign) uint8_t posture;
+/// 佩戴状态
+@property (nonatomic, assign) uint8_t wear;
+/// 睡眠参数数组
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepStates;
+/// PPG光信号数据
+@property (nonatomic, strong) NSArray<NSNumber *> *ppgs;
+/// ECG心电信号数据
+@property (nonatomic, strong) NSArray<NSNumber *> *ecgs;
+/// 呼吸率数据（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *resRates;
+/// HRV测试类型
+@property (nonatomic, assign) uint8_t hrvTestType;
+/// HRV数据（RR间期数组）
+@property (nonatomic, strong) NSArray<NSNumber *> *hrvs;
+/// 舒张压（低压）
+@property (nonatomic, assign) uint8_t l_bp;
+/// 收缩压（高压）
+@property (nonatomic, assign) uint8_t h_bp;
+/// 血氧数据
+@property (nonatomic, strong) NSArray<NSNumber *> *oxygens;
+/// 呼吸暂停次数（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *apneaTimes;
+/// 呼吸暂停结果（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *apneaResults;
+/// 缺氧时间（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *anoxicTimes;
+/// 心脏负荷（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *cardiacLoads;
+/// 血氧矫正值（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *oxygenCorrections;
+/// 睡眠活动量（需血氧完整权限，无权限时为nil）
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepActivitys;
+/// 睡眠附加状态
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepAddStates;
+/// 睡眠复位状态码
+@property (nonatomic, strong) NSArray<NSNumber *> *resets;
+/// 梅脱
+@property (nonatomic, assign) uint8_t met;
+/// 压力
+@property (nonatomic, assign) uint8_t stress;
+/// 血糖值，精确到小数点后两位
+@property (nonatomic, assign) double bloodGlucose;
+/// 血糖风险等级，0没有 1低 2中 3高
+@property (nonatomic, assign) uint8_t bloodGlucoseLevel;
+/// 总胆固醇
+@property (nonatomic, assign) double totalCholesterol;
+/// 甘油三酯
+@property (nonatomic, assign) double triglyceride;
+/// 高密度脂蛋白
+@property (nonatomic, assign) double highDensityLipoprotein;
+/// 低密度脂蛋白
+@property (nonatomic, assign) double lowDensityLipoprotein;
+/// 尿酸值
+@property (nonatomic, assign) double uricAcid;
+/// 原始温度（体表温度），单位℃
+@property (nonatomic, assign) double origTemp;
+/// 体温，单位℃
+@property (nonatomic, assign) double bodyTemp;
+
+@end
+```
+
+> **权限说明**：`VPDailyFiveModel` 中除 `oxygens`（血氧值）正常返回外，血氧相关扩展字段（`apneaTimes`、`apneaResults`、`anoxicTimes`、`cardiacLoads`、`oxygenCorrections`、`resRates`、`sleepActivitys`）受血氧完整权限控制，未授权时返回 `nil`。
+
+### 示例代码
+
+```swift
+/// 读取今天的日常数据，position 从1开始，一天最大288
+VPPeripheralV3Manage.shareVPPeripheralManager().readDailyData(0, position: 1, progress: { day, progress in
+    // 该天的单独进度 0%~100%（总进度可按最大可读取天数自行划分）
+}) { state, daily in
+    if state == .success, let daily = daily {
+        print("日常数据 date:\(daily.date ?? "") position:\(daily.position) 块数:\(daily.fiveArray?.count ?? 0)")
+        // 记录 daily.position，下次增量读取从该位置继续
+    }
+}
+```
+
+## 读取体温数据
+
+### 前提
+
+设备体温类型 `peripheralModel.temperatureType` 为 2 或 4 时，体温数据需要通过本接口单独读取（体温功能的整体说明参见「体温功能」章节）。不支持该接口的设备会回调读取失败。
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 单独读取体温数据接口，不支持该接口的设备，会抛出读取失败
+/// - Parameters:
+///   - day: 日期 0 表示今天、1表示昨天
+///   - position: 读取的位置，从1开始，一天最大288
+///   - result: 结果回调
+- (void)readTempData:(uint8_t)day position:(uint16_t)position result:(VPTempsResultBlock)result;
+```
+
+### 参数解释
+
+VPTempsResultBlock：`(VPDeviceDataSyncState, VPDailyTempModel * _Nullable)`，状态见上方通用状态说明
+
+VPDailyTempModel
+
+```
+@interface VPTempFiveModel : NSObject
+
+/// 数据时间点，当天0点起的分钟数（5分钟对齐）
+@property (nonatomic, assign) uint16_t time;
+/// 原始温度（体表温度），单位℃
+@property (nonatomic, assign) double origTemp;
+/// 体温，单位℃
+@property (nonatomic, assign) double bodyTemp;
+
+@end
+
+@interface VPDailyTempModel : NSObject
+
+/// 数据日期 yyyy-MM-dd
+@property (nonatomic, copy) NSString *date;
+/// 5分钟粒度体温数据数组
+@property (nonatomic, strong) NSArray<VPTempFiveModel *> *tempArray;
+
+@end
+```
+
+### 示例代码
+
+```swift
+/// temperatureType 为 2 或 4 的设备需单独读取体温
+if [2, 4].contains(VPBleCentralManage.sharedBleManager().peripheralModel?.temperatureType ?? 0) {
+    VPPeripheralV3Manage.shareVPPeripheralManager().readTempData(0, position: 1) { state, temp in
+        if state == .success, let temp = temp {
+            print("体温数据 \(temp.tempArray?.count ?? 0) 块")
+        }
+    }
+}
+```
+
+## 读取设备存储的ECG数据
+
+### 前提
+
+设备端支持ECG测量并已存储数据。采用 CRC 去重模式：先读取 CRC 列表，应用层过滤已读取的 CRC 后，再按 CRC 列表读取详情数据。
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取设备端存储的ECG数据CRC列表
+/// - Parameter result: CRC数组回调，NSNumber 的类型是 uint16
+- (void)readDeviceStoreECGCRCArr:(VPCRCArrayResultBlock)result;
+```
+
+```objective-c
+/// 读取给定CRC列表的手环端存储的ECG详情数据
+/// - Parameters:
+///   - crcArr: CRC列表，由读取接口获取，并在应用层过滤已经读取的CRC
+///   - result: 读取结果回调
+- (void)readDeviceStoreECGWithCRCArr:(NSArray<NSNumber *> *)crcArr result:(VPDeviceStoreECGArrayResultBlock)result;
+```
+
+### 参数解释
+
+VPCRCArrayResultBlock：`(bool success, NSArray<NSNumber *> * _Nullable)`，数组元素为 uint16 的 CRC 值
+
+VPDeviceStoreECGArrayResultBlock：`(NSArray<VPDeviceECGModel *> * _Nullable)`
+
+VPDeviceECGModel
+
+```
+@interface VPDeviceECGModel : NSObject
+
+/// 测试数据的日期 yyyy-MM-dd
+@property (nonatomic, strong) NSString *date;
+/// 具体测量时间
+@property (nonatomic, strong) NSString *testTime;
+/// 设备的mac
+@property (nonatomic, strong) NSString *mac;
+/// 数据的crc 用作设备存储的数据是否相同
+@property (nonatomic, assign) uint16_t crc;
+/// 设备号
+@property (nonatomic, assign) uint16_t deviceNumber;
+/// 设备名
+@property (nonatomic, strong) NSString *name;
+/// 版本号，00.00.00.00
+@property (nonatomic, strong) NSString *version;
+/// 数据来源 2 ECG手环手动测量, 3 ECG手环自动测量 4 App端手动测试
+@property (nonatomic, assign) uint8_t src;
+/// ecg设备的类型 A7标志位 2为G系列 1为E系列
+@property (nonatomic, assign) uint8_t type;
+/// 持续的秒数
+@property (nonatomic, assign) uint8_t duration;
+/// 诊断结果1（付费客户可用，无权限时为0）
+@property (nonatomic, assign) uint8_t result1;
+/// 诊断结果2
+@property (nonatomic, assign) uint8_t result2;
+/// 诊断结果3
+@property (nonatomic, assign) uint8_t result3;
+/// 诊断结果4
+@property (nonatomic, assign) uint8_t result4;
+/// 诊断结果5
+@property (nonatomic, assign) uint8_t result5;
+/// 诊断结果6
+@property (nonatomic, assign) uint8_t result6;
+/// 诊断结果7
+@property (nonatomic, assign) uint8_t result7;
+/// 诊断结果8
+@property (nonatomic, assign) uint8_t result8;
+/// 平均心率
+@property (nonatomic, assign) uint8_t aveHeart;
+/// 平均HRV
+@property (nonatomic, assign) uint8_t aveHrv;
+/// 平均呼吸率
+@property (nonatomic, assign) uint8_t aveResRate;
+/// 平均QT
+@property (nonatomic, assign) uint16_t aveQT;
+/// 频率值
+@property (nonatomic, assign) uint16_t frequency;
+/// 设备上传给App的真实数据频率
+@property (nonatomic, assign) uint16_t uploadFrequency;
+/// 导联信号,一个值
+@property (nonatomic, assign) uint8_t lead;
+/// rr间期数组 只有APP测量有
+@property (nonatomic, strong) NSArray<NSNumber *> *rrs;
+/// 每秒钟的心率数组
+@property (nonatomic, strong) NSArray<NSNumber *> *hearts;
+/// 每秒钟的hrv数组
+@property (nonatomic, strong) NSArray<NSNumber *> *hrvs;
+/// 每秒qt值
+@property (nonatomic, strong) NSArray<NSNumber *> *qts;
+/// 每秒钟的呼吸率数组
+@property (nonatomic, strong) NSArray<NSNumber *> *resRates;
+/// 每秒钟的血氧数组
+@property (nonatomic, strong) NSArray<NSNumber *> *bloodOxys;
+/// 过滤信号数据的秒数，前面N秒都是直线
+@property (nonatomic, assign) uint8_t filterCount;
+/// 波形电压数据数组，长度根据实际测量决定，计算公式: 频率*测量秒数*3
+@property (nonatomic, strong) NSArray<NSNumber *> *signals;
+
+// ===============以下是ECG多诊断的新增字段（付费客户可用，无权限时为0/nil；pwvs 与 aveBloodOxy 除外）================
+
+/// PWV数组，APP手动测量每秒的PWV值
+@property (nonatomic, strong) NSArray<NSNumber *> *pwvs;
+/// 疾病风险 [1,99] 心律失常
+@property (nonatomic, assign) uint8_t diseaseRisk;
+/// 压力指数 [1,99]
+@property (nonatomic, assign) uint8_t pressureIndex;
+/// 疲劳指数 [1,99]
+@property (nonatomic, assign) uint8_t fatigueIndex;
+/// 心肌炎风险 [1,99]
+@property (nonatomic, assign) uint8_t myocarditisRisk;
+/// 冠心病风险 [1,99]
+@property (nonatomic, assign) uint8_t chdRisk;
+/// 血管硬化风险 [1,99]
+@property (nonatomic, assign) uint8_t angiosclerosisRisk;
+/// 32种疾病风险等级
+@property (nonatomic, strong) NSArray<NSNumber *> *riskParamArr;
+/// QRS时长 ，单位ms
+@property (nonatomic, assign) uint16_t qrsTime;
+/// QRS振幅 ，单位mv 【float 软件乘100取整】
+@property (nonatomic, assign) double qrsAmp;
+/// pwv的实时均值，测量范围[6,20]m/s,动脉粥样硬化指标，异常范围 > 15m/s 【float 软件乘100取整】
+@property (nonatomic, assign) double avePWV;
+/// 平均st段振幅 ，单位mv，[-0.05,0.1]mv为正常范围 【float 软件乘100取整】
+@property (nonatomic, assign) double stMeanAmp;
+/// SDNN 窦性心搏间标准差,正常值为(141±39)ms
+@property (nonatomic, assign) uint32_t diseaseSdnn;
+/// RMSSD 相邻正常心动周期差值的均方根，正常值范围为（27±12）ms
+@property (nonatomic, assign) uint32_t diseaseRmssd;
+/// 血氧值 只有ecgType为0x0F时有效
+@property (nonatomic, assign) uint32_t aveBloodOxy;
+
+@end
+```
+
+> **权限说明**：`result1`～`result8` 及多诊断字段（`diseaseRisk`、`pressureIndex`、`fatigueIndex`、`myocarditisRisk`、`chdRisk`、`angiosclerosisRisk`、`riskParamArr`、`qrsTime`、`qrsAmp`、`avePWV`、`stMeanAmp`、`diseaseSdnn`、`diseaseRmssd`）需要 ECG 诊断权限（付费客户可用），未授权时数值为 `0`、`riskParamArr` 为 `nil`；`lead`、`aveHeart`、`aveHrv`、`aveResRate`、`aveQT`、`aveBloodOxy`、`pwvs` 及波形/每秒数组正常返回。该限制对设备离线读取和 ECG 实时测量均生效。
+
+### 示例代码
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. 读取设备端存储的ECG数据CRC列表
+v3.readDeviceStoreECGCRCArr { success, crcArr in
+    guard success, let crcArr = crcArr, !crcArr.isEmpty else { return }
+    // 2. 应用层按已保存的CRC过滤增量后，读取详情数据
+    v3.readDeviceStoreECG(withCRCArr: crcArr) { ecgArr in
+        print("离线ECG \(ecgArr?.count ?? 0) 条")
+    }
+}
+```
+
+## 读取设备存储的身体成分数据
+
+### 前提
+
+设备端支持身体成分测量并已存储数据。采用 CRC 去重模式：先读取 CRC 列表，应用层过滤已读取的 CRC 后，再按 CRC 列表读取详情数据。
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取设备端存储的身体成分数据CRC列表
+/// - Parameter result: CRC数组回调，NSNumber 的类型是 uint16
+- (void)readDeviceStoreBodyComCRCArr:(VPCRCArrayResultBlock)result;
+```
+
+```objective-c
+/// 读取给定CRC列表的手环端存储身体成分详情数据
+/// - Parameters:
+///   - crcArr: CRC列表，由读取接口获取，并在应用层过滤已经读取的CRC
+///   - result: 读取结果回调
+- (void)readDeviceStoreBodyComWithCRCArr:(NSArray<NSNumber *> *)crcArr result:(VPDeviceStoreBodyComArrayResultBlock)result;
+```
+
+### 参数解释
+
+VPCRCArrayResultBlock：`(bool success, NSArray<NSNumber *> * _Nullable)`，数组元素为 uint16 的 CRC 值
+
+VPDeviceStoreBodyComArrayResultBlock：`(NSArray<VPBodyComModel *> * _Nullable)`
+
+VPBodyComModel
+
+```
+@interface VPBodyComModel : NSObject
+
+/// 测量日期 yyyy-MM-dd
+@property (nonatomic, strong) NSString *date;
+/// 测量时间(结束时间) HH:mm:ss
+@property (nonatomic, strong) NSString *testTime;
+/// 设备mac
+@property (nonatomic, strong) NSString *mac;
+/// 0是APP测量，1是设备端测量存储
+@property (nonatomic, assign) uint8_t src;
+/// 设备存储crc去重，设备端测量使用
+@property (nonatomic, assign) uint16_t crc;
+/// 身体成分的A7标志位
+@property (nonatomic, assign) uint8_t type;
+/// 体重 kg
+@property (nonatomic, assign) uint8_t weight;
+/// 身高 cm
+@property (nonatomic, assign) uint8_t height;
+/// 性别，0女，1男
+@property (nonatomic, assign) uint8_t gender;
+/// BMI
+@property (nonatomic, assign) double bmi;
+/// 体脂率 百分比
+@property (nonatomic, assign) double bodyFatPercentage;
+/// 脂肪量 单位kg
+@property (nonatomic, assign) double fatMass;
+/// 去脂体重 单位kg
+@property (nonatomic, assign) double leanBodyMass;
+/// 肌肉率 百分比
+@property (nonatomic, assign) double muscleRate;
+/// 肌肉量 单位kg
+@property (nonatomic, assign) double muscleMass;
+/// 皮下脂肪 百分比
+@property (nonatomic, assign) double subcutaneousFat;
+/// 体内水分 百分比
+@property (nonatomic, assign) double bodyMoisture;
+/// 含水量 单位kg
+@property (nonatomic, assign) double waterContent;
+/// 骨骼肌率 百分比
+@property (nonatomic, assign) double skeletalMuscleRate;
+/// 骨量 单位kg
+@property (nonatomic, assign) double boneMass;
+/// 蛋白质占比 百分比
+@property (nonatomic, assign) double proportionOfProtein;
+/// 蛋白质量 单位kg
+@property (nonatomic, assign) double proteinAmount;
+/// 基础代谢率 kcal
+@property (nonatomic, assign) double basalMetabolicRate;
+
+@end
+```
+
+### 示例代码
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. 读取设备端存储的身体成分数据CRC列表
+v3.readDeviceStoreBodyComCRCArr { success, crcArr in
+    guard success, let crcArr = crcArr, !crcArr.isEmpty else { return }
+    // 2. 应用层按已保存的CRC过滤增量后，读取详情数据
+    v3.readDeviceStoreBodyCom(withCRCArr: crcArr) { dataArr in
+        print("离线身体成分 \(dataArr?.count ?? 0) 条")
+    }
+}
+```
+
+## 读取手动测量存储数据（V3）
+
+### 前提
+
+通过 `VPBleCentralManage.sharedBleManager().peripheralManage.supportManualTestType` 判断设备支持的手动测量类型。与「手动测量存储数据」章节的两参接口相比，V3 版本新增 `optionType` 参数用于指定可选附加数据。
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// 读取设备手动测量存储的数据
+/// - Parameters:
+///   - timestamp: 时间戳，只返回时间戳之后的数据
+///   - dataType: 需要返回的数据类型
+///   - optionType: 需要返回可选数据的类型
+///   - result: 结果回调
+- (void)readManualTestDataWithTimestamp:(uint32_t)timestamp
+                               dataType:(VPManualTestDataType)dataType
+                             optionType:(VPManualTestDataType)optionType
+                                 result:(VPManualTestResultBlock)result;
+```
+
+### 参数解释
+
+`VPManualTestDataType` 与返回模型 `VPManualTestDataModel` 参见「手动测量存储数据」章节；`optionType` 传 `VPManualTestDataNone` 表示不读取可选数据。
+
+### 示例代码
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 只读取最近7天的手动测量数据；dataType 指定需要的数据类型，optionType 指定可选附加数据
+let timestamp = UInt32(Date().timeIntervalSince1970) - 7 * 24 * 3600
+v3.readManualTestData(withTimestamp: timestamp,
+                      dataType: [.bloodPressure, .heartRate, .bloodOxygen],
+                      optionType: []) { model in
+    guard let model = model else { return }
+    print("手动测量数据:\(model)")
+}
+```
+
+## ECG实时测量
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// ECG实时测量数据通道建立
+/// - Parameter result: 通道回调函数
+- (void)testECGWithResult:(VPDeviceECGTestResultBlock _Nullable)result;
+```
+
+```objective-c
+/// ECG测量开启与关闭
+/// - Parameter start: 开启或关闭
+- (void)testECGWithStart:(BOOL)start;
+```
+
+```objective-c
+/// ECG测量开启与关闭
+/// - Parameter start: 开启或关闭
+/// - Parameter filter: 是否算法滤波信号
+- (void)testECGFilterWithStart:(BOOL)start andFilter:(BOOL)filter;
+```
+
+```objective-c
+/// ECG测量开启与关闭 - 24h持续测量
+/// - Parameter start: 开启或关闭
+/// - Parameter filter: 是否算法滤波信号
+- (void)testECG24hWithStart:(BOOL)start andFilter:(BOOL)filter;
+```
+
+```objective-c
+/// 清除24hECG测量缓存数据 - 24h持续测量
+/// - Parameter length: 清除的长度
+- (void)resetReviceArrayLength:(double)length;
+```
+
+### 参数解释
+
+VPDeviceECGTestResultBlock：`(VPTestECGState, NSUInteger, VPDeviceECGModel * _Nullable)`，依次为测量状态、测量进度、测量数据（测量完成后返回完整数据，模型及权限说明见「读取设备存储的ECG数据」）
+
+VPTestECGState
+
+| 参数 | 参数类型 | 备注 |
+| --- | --- | --- |
+| VPTestECGStateStart（0） | VPTestECGState | 开始检测ECG，还没有测出结果 |
+| VPTestECGStateTesting（1） | VPTestECGState | 正在检测ECG，已经测出心率值 |
+| VPTestECGStateNotLead（2） | VPTestECGState | 导联脱落 |
+| VPTestECGStateDeviceBusy（3） | VPTestECGState | 设备正忙不能测试了，测试已经结束 |
+| VPTestECGStateOver（4） | VPTestECGState | 测试正常结束，人为结束 |
+| VPTestECGStateFailure（5） | VPTestECGState | 测试失败 |
+| VPTestECGStateComplete（6） | VPTestECGState | 测试已经完成 |
+| VPTestECGStateNoFunction（7） | VPTestECGState | 设备没有此功能 |
+| VPTestECGStateFrequency（8） | VPTestECGState | 返回了波形频率 |
+
+### 示例代码
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. 建立ECG实时测量数据通道（建议在设备连接成功后调用）
+v3.testECG(withResult: { state, progress, model in
+    // state: 测量状态（见 VPTestECGState），progress: 测量进度
+    if state == .complete, let ecg = model {
+        print("ECG测量完成 平均心率:\(ecg.aveHeart) 波形点数:\(ecg.signals?.count ?? 0)")
+    }
+})
+
+// 2. 开启测量
+v3.testECG(withStart: true)
+
+// 3. 结束测量
+v3.testECG(withStart: false)
+```
+
+## PTT实时测量
+
+### 类名
+
+`VPPeripheralV3Manage`
+
+### 接口
+
+```objective-c
+/// PTT实时测量数据通道建立
+/// - Parameters:
+///   - result: 每秒结果回调函数
+///   - signals: 每秒波形回调函数
+- (void)testPTTWithResult:(VPDevicePTTTestResultBlock _Nullable)result
+                  signals:(VPDevicePTTSignalsBlock)signals;
+```
+
+```objective-c
+/// PTT测量开启与关闭
+/// - Parameter start: 开启或关闭
+- (void)testPTTWithStart:(BOOL)start;
+```
+
+```objective-c
+/// App主动PTT测量开启与关闭
+/// - Parameter start: 开启或关闭
+- (void)appTestPTTWithStart:(BOOL)start;
+```
+
+### 参数解释
+
+VPDevicePTTTestResultBlock：`(VPTestPTTState, VPDevicePTTModel * _Nullable)`，每秒回调一次
+
+VPDevicePTTSignalsBlock：`(NSArray<NSNumber *> *)`，每秒波形数据
+
+VPTestPTTState
+
+| 参数 | 参数类型 | 备注 |
+| --- | --- | --- |
+| VPTestPTTStateStart（0） | VPTestPTTState | 开始检测PTT，还没有测出结果 |
+| VPTestPTTStateFrequency（1） | VPTestPTTState | 返回了波形频率 |
+| VPTestPTTStateTesting（2） | VPTestPTTState | 正在检测PTT，已经测出心率值 |
+| VPTestPTTStateNotLead（3） | VPTestPTTState | 导联脱落 |
+| VPTestPTTStateDeviceBusy（4） | VPTestPTTState | 设备正忙不能测试了，测试已经结束 |
+| VPTestPTTStateOver（5） | VPTestPTTState | 测试正常结束，人为结束 |
+| VPTestPTTStateComplete（6） | VPTestPTTState | 测试已经完成，有诊断 |
+| VPTestPTTStateNoFunction（7） | VPTestPTTState | 设备没有此功能 |
+
+VPDevicePTTModel
+
+```
+@interface VPDevicePTTModel : NSObject
+
+/// 波形频率，出值之后保持不变
+@property (nonatomic, assign) uint16_t uploadFrequency;
+/// 每秒心率
+@property (nonatomic, assign) uint8_t heart;
+/// 每秒hrv
+@property (nonatomic, assign) uint8_t hrv;
+/// 每秒qt
+@property (nonatomic, assign) uint16_t qt;
+/// 诊断结果，测量出现有效数据，并且结束才有返回
+@property (nonatomic, strong) NSData *resultData;
+
+@end
+```
+
+### 示例代码
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. 建立PTT实时测量数据通道（result 每秒回调一次，signals 为每秒波形数据）
+v3.testPTT(withResult: { state, model in
+    if state == .frequency, let ptt = model {
+        print("波形频率:\(ptt.uploadFrequency)")
+    } else if state == .testing, let ptt = model {
+        print("心率:\(ptt.heart) HRV:\(ptt.hrv) QT:\(ptt.qt)")
+    } else if state == .complete, let ptt = model {
+        // 诊断结果在测量出现有效数据并且结束后返回
+        print("诊断结果:\(ptt.resultData.count) 字节")
+    }
+}, signals: { waveArray in
+    // 每秒波形数据
+})
+
+// 2. 开启PTT测量
+v3.testPTT(withStart: true)
+
+// 3. 结束PTT测量
+v3.testPTT(withStart: false)
+```
+
+## 辅助接口
+
+```objective-c
+/// 取消所有特征监听
+- (void)disableNotify;
+```
+
+```objective-c
+/// 开启/关闭ADC特征的通知
+- (void)enableADCCharacteristic:(BOOL)enable;
+```
+
+`disableNotify` 取消 V3 管理器上的所有特征监听，退出数据读取场景时可调用以释放通知；`enableADCCharacteristic` 开启/关闭 ADC 特征的通知，用于需要接收 ADC 通道数据（如原始波形）的场景。两者为底层辅助接口，一般场景无需主动调用。
+
+## 与既有接口的关系
+
+- `readDeviceSportCRCArr:` / `readDeviceSportWithCRC:result:`：V3 管理器重写了这两个接口（用法与「读取设备运动记录」章节一致，经 V3 通道实现），参见该章节，此处不再重复。
+- 其余 `VPPeripheralBaseManage` 通用接口（电量读取、各类设置等）在 V3 管理器上同样可用：切换管理器后通过 `VPBleCentralManage.sharedBleManager().peripheralManage` 调用即可。

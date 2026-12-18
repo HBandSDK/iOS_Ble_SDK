@@ -102,6 +102,18 @@
 #import "VPJE136PTCMModel.h"
 #import "VPQH15HealthDataModel.h"
 #import "VPLogManager.h"
+
+//------ V3 设备数据读取（since 2.2.121.15）------
+#import "VPPeripheralV3Manage.h"
+#import "VPAccurateSleepModel.h"
+#import "VPDailyDataModel.h"
+#import "VPDailyFiveModel.h"
+#import "VPDailySportModel.h"
+#import "VPDailyTempModel.h"
+#import "VPBodyComModel.h"
+#import "VPDeviceECGModel.h"
+#import "VPDevicePTTModel.h"
+
 //! Project version number for VeepooBleSDK.
 FOUNDATION_EXPORT double VeepooBleSDKVersionNumber;
 

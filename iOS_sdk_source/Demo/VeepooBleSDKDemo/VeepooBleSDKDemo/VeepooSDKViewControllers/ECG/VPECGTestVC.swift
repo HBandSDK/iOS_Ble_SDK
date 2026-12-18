@@ -199,6 +199,7 @@ class VPECGTestVC: UIViewController, UITableViewDelegate, UITableViewDataSource 
         avePWV: \(model.avePWV ?? "")
         frequency: \(model.frequency ?? "")
         uploadFrequency: \(model.uploadFrequency ?? "")
+        multipleDiagnosisTempStr: \(model.multipleDiagnosisTempStr ?? "")
         """
         let alert = UIAlertController(title: "ECG 详情", message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "确定", style: .default))

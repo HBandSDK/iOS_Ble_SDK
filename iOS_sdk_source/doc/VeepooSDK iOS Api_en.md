@@ -37,6 +37,8 @@
 | 1.3.2   | Add wearing mode (hand) setting，motor vibration intensity interfaces。Added fall monitoring and low oxygen reminder in automatic measurement | 2026.10.27      |
 | 1.3.3   | Add ZT79 customized game control interfaces | 2026.11.06      |
 | 1.3.4   | Add custom protocol data interfaces | 2026.11.12      |
+| 1.3.5   | Add factory reset, device reset and power off interfaces     | 2026.12.07      |
+| 1.3.6   | Add V3 device data reading (VPPeripheralV3Manage) interfaces | 2026.12.16      |
 
 # SDK initialization
 
@@ -9543,3 +9545,856 @@ peripheralManage?.veepooSDKSetCustomDataADCNotify(true)
 
 // 5. The SDK has no timeout/retry mechanism; it is recommended to add a timeout fallback (e.g. treat as failure if no response within 10 seconds)
 ```
+# Factory Reset, Device Reset and Power Off
+
+### Class
+
+VPPeripheralBaseManage
+
+### Interfaces
+
+```objective-c
+//Clear the data, the bracelet will automatically shut down after clearing the data, can not monitor whether the clear is successful, the shutdown will disconnect from the App
+- (void)veepooSDKClearDeviceData;
+```
+
+```objective-c
+//Reset the device, device will reload, data will not clear. this operation will disconnect.
+- (void)veepooSDKResetDeviceData;
+```
+
+```objective-c
+// Power Off
+- (void)veepooSDKPowerOffDevice;
+```
+
+# V3 Data Reading (VPPeripheralV3Manage)
+
+### Prerequisites
+
+Requires a device with V3 protocol support. After connecting, the SDK uses `VPPeripheralManage` by default and does not switch to the V3 manager automatically; before using the V3 data reading interfaces, you must switch the manager and migrate the device context as described in the next subsection.
+
+### Class name
+
+`VPPeripheralV3Manage` (subclass of `VPPeripheralBaseManage`; obtain the singleton via `shareVPPeripheralManager`). For details, refer to the `VPV3DataReadController` implementation in the Demo
+
+### Manager Switching and Restoration
+
+Switch to the V3 manager when entering the V3 data reading page (`previousManage` is the page-held reference to the original manager):
+
+```swift
+guard let central = VPBleCentralManage.sharedBleManager() else { return }
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+if central.peripheralManage !== v3 {
+    previousManage = central.peripheralManage
+    central.peripheralManage = v3
+}
+// The V3 shared instance carries no connection state; you must migrate peripheralModel
+// and point CBPeripheral.delegate to the V3 manager. Otherwise readTempData immediately
+// calls back with failure, and the other reading chains write to an empty peripheral and never call back.
+v3.peripheralModel = central.peripheralModel
+central.peripheralModel?.peripheral.delegate = v3
+```
+
+Restore the default manager and hand the device back when leaving the V3 data reading page:
+
+```swift
+guard let central = VPBleCentralManage.sharedBleManager() else { return }
+guard let restore = previousManage ?? VPPeripheralManage.shareVPPeripheralManager() else { return }
+central.peripheralManage = restore
+restore.peripheralModel = central.peripheralModel
+central.peripheralModel?.peripheral.delegate = restore
+```
+
+## Reading Flow and Common State Description
+
+N is determined by the device's storage space (`peripheralModel.saveDays`), generally 3.
+
+Full data reading flow:
+
+`[N days of sleep]` -> `[N days of daily data]` -> `[Separate N days of temperature data]` -> `[Sport data]` -> `[Device offline ECG]` -> `[Device offline body composition]`
+
+Incremental daily data reading flow:
+
+`[Today's sleep]` -> `[Today's daily data]` -> `[Today's temperature data]` -> `[Sport CRC]` -> `[Sport data]`
+
+It is recommended that the host record each user's data synchronization status in its local database and check day by day whether the N days supported by the device have been synced; for non-current days, completeness is determined by whether position has been read up to 288.
+
+Common state enum shared by the sleep, daily, temperature and other reading callbacks:
+
+VPDeviceDataSyncState
+
+| Parameter | Type | Note |
+| --- | --- | --- |
+| VPDeviceDataSyncStateIdle | VPDeviceDataSyncState | Idle |
+| VPDeviceDataSyncStateReading | VPDeviceDataSyncState | Reading |
+| VPDeviceDataSyncStateSuccess | VPDeviceDataSyncState | Success |
+| VPDeviceDataSyncStateFailure | VPDeviceDataSyncState | Failure |
+| VPDeviceDataSyncStateTimeout | VPDeviceDataSyncState | Timeout |
+
+## Read Real-time Sport Data
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read real-time sport data
+/// - Parameters:
+///   - day: date; 0 means today, 1 means yesterday
+///   - result: result callback
+- (void)readSportData:(uint8_t)day result:(VPSportBlock)result;
+```
+
+### Parameter Explanation
+
+VPSportBlock: `(uint8_t day, VPDailySportModel * _Nullable)`; day is the requested date, the model is the day's sport summary
+
+VPDailySportModel
+
+| Parameter | Type | Note |
+| --- | --- | --- |
+| step | uint32_t | Step count |
+| dis | double | Distance in km |
+| cal | double | Calories in kcal |
+
+### Sample Code
+
+```swift
+/// Read today's real-time sport data
+VPPeripheralV3Manage.shareVPPeripheralManager().readSportData(0) { day, sport in
+    if let sport = sport {
+        print("day:\(day) steps:\(sport.step) distance:\(sport.dis)km calories:\(sport.cal)kcal")
+    }
+}
+```
+
+## Read Sleep Data
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read sleep data
+/// - Parameters:
+///   - day: date; 0 means today, 1 means yesterday
+///   - result: result callback
+- (void)readSleepData:(uint8_t)day result:(VPSleepsResultBlock)result;
+```
+
+### Parameter Explanation
+
+VPSleepsResultBlock: `(VPDeviceDataSyncState, NSArray<VPAccurateSleepModel *> * _Nullable)`; the state is described in the common state section above; for the fields of `VPAccurateSleepModel`, see the "Get accurate sleep data for a certain day" section
+
+### Sample Code
+
+```swift
+/// Read today's sleep data
+VPPeripheralV3Manage.shareVPPeripheralManager().readSleepData(0) { state, sleeps in
+    if state == .success, let sleeps = sleeps {
+        print("sleep data: \(sleeps.count) records")
+    }
+}
+```
+
+## Read Daily Data
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read daily data - one block per 5 minutes
+/// - Parameters:
+///   - day: date; 0 means today, 1 means yesterday
+///   - position: the position to read from; starts at 1, maximum 288 per day
+///   - progress: the separate progress of each day 0%~100%; the overall progress can be divided proportionally by the maximum readable days
+///   - result: result callback
+- (void)readDailyData:(uint8_t)day
+             position:(uint16_t)position
+             progress:(VPProgressBlock)progress
+               result:(VPDailysResultBlock)result;
+```
+
+### Parameter Explanation
+
+VPProgressBlock: `(uint8_t day, double progress)`; day is the day being read, progress is that day's separate progress (0%~100%)
+
+VPDailysResultBlock: `(VPDeviceDataSyncState, VPDailyDataModel * _Nullable)`; the state is described in the common state section above
+
+VPDailyDataModel
+
+```
+@interface VPDailyDataModel : NSObject
+
+/// Device MAC address
+@property (nonatomic, copy) NSString *mac;
+/// Data date yyyy-MM-dd
+@property (nonatomic, copy) NSString *date;
+/// The position where this reading ended; one block per 5 minutes, maximum 288 per day
+/// (288 means the day's data is complete and can be used as the start point of the next incremental reading)
+@property (nonatomic, assign) uint16_t position;
+/// The day's sport summary data
+@property (nonatomic, strong) VPDailySportModel *sport;
+/// 5-minute granularity data array
+@property (nonatomic, strong) NSArray<VPDailyFiveModel *> *fiveArray;
+
+@end
+```
+
+VPDailyFiveModel (5-minute granularity data; each array holds the samples within that 5 minutes)
+
+```
+@interface VPDailyFiveModel : NSObject
+
+/// Data time point, minutes since midnight of the day (aligned to 5 minutes); 0xFFFF is invalid
+@property (nonatomic, assign) uint16_t time;
+/// Step count
+@property (nonatomic, assign) uint16_t step;
+/// Exercise amount
+@property (nonatomic, assign) uint16_t sport;
+/// Distance in km
+@property (nonatomic, assign) double dis;
+/// Calories in kcal
+@property (nonatomic, assign) double cal;
+/// Posture state
+@property (nonatomic, assign) uint8_t posture;
+/// Wearing state
+@property (nonatomic, assign) uint8_t wear;
+/// Sleep parameter array
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepStates;
+/// PPG optical signal data
+@property (nonatomic, strong) NSArray<NSNumber *> *ppgs;
+/// ECG signal data
+@property (nonatomic, strong) NSArray<NSNumber *> *ecgs;
+/// Respiration rate data (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *resRates;
+/// HRV test type
+@property (nonatomic, assign) uint8_t hrvTestType;
+/// HRV data (RR interval array)
+@property (nonatomic, strong) NSArray<NSNumber *> *hrvs;
+/// Diastolic pressure (low)
+@property (nonatomic, assign) uint8_t l_bp;
+/// Systolic pressure (high)
+@property (nonatomic, assign) uint8_t h_bp;
+/// Blood oxygen data
+@property (nonatomic, strong) NSArray<NSNumber *> *oxygens;
+/// Apnea counts (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *apneaTimes;
+/// Apnea results (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *apneaResults;
+/// Hypoxia duration (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *anoxicTimes;
+/// Cardiac load (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *cardiacLoads;
+/// Blood oxygen correction values (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *oxygenCorrections;
+/// Sleep activity (requires full blood oxygen permission; nil when unauthorized)
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepActivitys;
+/// Sleep additional states
+@property (nonatomic, strong) NSArray<NSNumber *> *sleepAddStates;
+/// Sleep reset status codes
+@property (nonatomic, strong) NSArray<NSNumber *> *resets;
+/// MET
+@property (nonatomic, assign) uint8_t met;
+/// Stress
+@property (nonatomic, assign) uint8_t stress;
+/// Blood glucose value, precise to two decimal places
+@property (nonatomic, assign) double bloodGlucose;
+/// Blood glucose risk level: 0 none, 1 low, 2 medium, 3 high
+@property (nonatomic, assign) uint8_t bloodGlucoseLevel;
+/// Total cholesterol
+@property (nonatomic, assign) double totalCholesterol;
+/// Triglyceride
+@property (nonatomic, assign) double triglyceride;
+/// High-density lipoprotein
+@property (nonatomic, assign) double highDensityLipoprotein;
+/// Low-density lipoprotein
+@property (nonatomic, assign) double lowDensityLipoprotein;
+/// Uric acid value
+@property (nonatomic, assign) double uricAcid;
+/// Original temperature (skin surface temperature) in ℃
+@property (nonatomic, assign) double origTemp;
+/// Body temperature in ℃
+@property (nonatomic, assign) double bodyTemp;
+
+@end
+```
+
+> **Permission Note**: In `VPDailyFiveModel`, `oxygens` (blood oxygen values) is always returned normally. The extended blood-oxygen-related fields (`apneaTimes`, `apneaResults`, `anoxicTimes`, `cardiacLoads`, `oxygenCorrections`, `resRates`, `sleepActivitys`) require full blood oxygen permission and return `nil` when unauthorized.
+
+### Sample Code
+
+```swift
+/// Read today's daily data; position starts at 1, maximum 288 per day
+VPPeripheralV3Manage.shareVPPeripheralManager().readDailyData(0, position: 1, progress: { day, progress in
+    // That day's separate progress 0%~100% (the overall progress can be divided by the maximum readable days)
+}) { state, daily in
+    if state == .success, let daily = daily {
+        print("daily data date:\(daily.date ?? "") position:\(daily.position) blocks:\(daily.fiveArray?.count ?? 0)")
+        // Record daily.position; the next incremental reading continues from that position
+    }
+}
+```
+
+## Read Temperature Data
+
+### Prerequisites
+
+When the device's body temperature type `peripheralModel.temperatureType` is 2 or 4, temperature data needs to be read separately through this interface (for the body temperature function overview, see the "Body temperature function" section). Devices that do not support this interface call back with a reading failure.
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Separate temperature data reading interface; devices that do not support it call back with a reading failure
+/// - Parameters:
+///   - day: date; 0 means today, 1 means yesterday
+///   - position: the position to read from; starts at 1, maximum 288 per day
+///   - result: result callback
+- (void)readTempData:(uint8_t)day position:(uint16_t)position result:(VPTempsResultBlock)result;
+```
+
+### Parameter Explanation
+
+VPTempsResultBlock: `(VPDeviceDataSyncState, VPDailyTempModel * _Nullable)`; the state is described in the common state section above
+
+VPDailyTempModel
+
+```
+@interface VPTempFiveModel : NSObject
+
+/// Data time point, minutes since midnight of the day (aligned to 5 minutes)
+@property (nonatomic, assign) uint16_t time;
+/// Original temperature (skin surface temperature) in ℃
+@property (nonatomic, assign) double origTemp;
+/// Body temperature in ℃
+@property (nonatomic, assign) double bodyTemp;
+
+@end
+
+@interface VPDailyTempModel : NSObject
+
+/// Data date yyyy-MM-dd
+@property (nonatomic, copy) NSString *date;
+/// 5-minute granularity temperature data array
+@property (nonatomic, strong) NSArray<VPTempFiveModel *> *tempArray;
+
+@end
+```
+
+### Sample Code
+
+```swift
+/// Devices whose temperatureType is 2 or 4 need to read temperature separately
+if [2, 4].contains(VPBleCentralManage.sharedBleManager().peripheralModel?.temperatureType ?? 0) {
+    VPPeripheralV3Manage.shareVPPeripheralManager().readTempData(0, position: 1) { state, temp in
+        if state == .success, let temp = temp {
+            print("temperature data: \(temp.tempArray?.count ?? 0) blocks")
+        }
+    }
+}
+```
+
+## Read Device-stored ECG Data
+
+### Prerequisites
+
+The device supports ECG measurement and has stored data. Uses the CRC deduplication mode: read the CRC list first, filter out already-read CRCs on the application side, then read the detail data by the CRC list.
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read the CRC list of ECG data stored on the device
+/// - Parameter result: CRC array callback; NSNumber is of type uint16
+- (void)readDeviceStoreECGCRCArr:(VPCRCArrayResultBlock)result;
+```
+
+```objective-c
+/// Read the stored ECG detail data of the given CRC list
+/// - Parameters:
+///   - crcArr: CRC list, obtained from the reading interface; filter already-read CRCs on the application side
+///   - result: reading result callback
+- (void)readDeviceStoreECGWithCRCArr:(NSArray<NSNumber *> *)crcArr result:(VPDeviceStoreECGArrayResultBlock)result;
+```
+
+### Parameter Explanation
+
+VPCRCArrayResultBlock: `(bool success, NSArray<NSNumber *> * _Nullable)`; the array elements are uint16 CRC values
+
+VPDeviceStoreECGArrayResultBlock: `(NSArray<VPDeviceECGModel *> * _Nullable)`
+
+VPDeviceECGModel
+
+```
+@interface VPDeviceECGModel : NSObject
+
+/// Date of the test data yyyy-MM-dd
+@property (nonatomic, strong) NSString *date;
+/// Specific measurement time
+@property (nonatomic, strong) NSString *testTime;
+/// Device MAC
+@property (nonatomic, strong) NSString *mac;
+/// Data CRC, used to check whether the data stored on the device is the same
+@property (nonatomic, assign) uint16_t crc;
+/// Device number
+@property (nonatomic, assign) uint16_t deviceNumber;
+/// Device name
+@property (nonatomic, strong) NSString *name;
+/// Version, 00.00.00.00
+@property (nonatomic, strong) NSString *version;
+/// Data source: 2 manual measurement by ECG band, 3 automatic measurement by ECG band, 4 manual test on the App side
+@property (nonatomic, assign) uint8_t src;
+/// ECG device type A7 flag: 2 for G series, 1 for E series
+@property (nonatomic, assign) uint8_t type;
+/// Duration in seconds
+@property (nonatomic, assign) uint8_t duration;
+/// Diagnosis result 1 (available to paid customers; 0 when unauthorized)
+@property (nonatomic, assign) uint8_t result1;
+/// Diagnosis result 2
+@property (nonatomic, assign) uint8_t result2;
+/// Diagnosis result 3
+@property (nonatomic, assign) uint8_t result3;
+/// Diagnosis result 4
+@property (nonatomic, assign) uint8_t result4;
+/// Diagnosis result 5
+@property (nonatomic, assign) uint8_t result5;
+/// Diagnosis result 6
+@property (nonatomic, assign) uint8_t result6;
+/// Diagnosis result 7
+@property (nonatomic, assign) uint8_t result7;
+/// Diagnosis result 8
+@property (nonatomic, assign) uint8_t result8;
+/// Average heart rate
+@property (nonatomic, assign) uint8_t aveHeart;
+/// Average HRV
+@property (nonatomic, assign) uint8_t aveHrv;
+/// Average respiration rate
+@property (nonatomic, assign) uint8_t aveResRate;
+/// Average QT
+@property (nonatomic, assign) uint16_t aveQT;
+/// Frequency value
+@property (nonatomic, assign) uint16_t frequency;
+/// Real data frequency uploaded by the device to the App
+@property (nonatomic, assign) uint16_t uploadFrequency;
+/// Lead signal, one value
+@property (nonatomic, assign) uint8_t lead;
+/// RR interval array; only available for App measurement
+@property (nonatomic, strong) NSArray<NSNumber *> *rrs;
+/// Per-second heart rate array
+@property (nonatomic, strong) NSArray<NSNumber *> *hearts;
+/// Per-second HRV array
+@property (nonatomic, strong) NSArray<NSNumber *> *hrvs;
+/// Per-second QT values
+@property (nonatomic, strong) NSArray<NSNumber *> *qts;
+/// Per-second respiration rate array
+@property (nonatomic, strong) NSArray<NSNumber *> *resRates;
+/// Per-second blood oxygen array
+@property (nonatomic, strong) NSArray<NSNumber *> *bloodOxys;
+/// Seconds of filtered signal data; the first N seconds are straight lines
+@property (nonatomic, assign) uint8_t filterCount;
+/// Waveform voltage data array; length depends on the actual measurement: frequency * measurement seconds * 3
+@property (nonatomic, strong) NSArray<NSNumber *> *signals;
+
+// ===============New fields of ECG multi-diagnosis below (available to paid customers; 0/nil when unauthorized; except pwvs and aveBloodOxy)================
+
+/// PWV array; per-second PWV values for App manual measurement
+@property (nonatomic, strong) NSArray<NSNumber *> *pwvs;
+/// Disease risk [1,99] arrhythmia
+@property (nonatomic, assign) uint8_t diseaseRisk;
+/// Pressure index [1,99]
+@property (nonatomic, assign) uint8_t pressureIndex;
+/// Fatigue index [1,99]
+@property (nonatomic, assign) uint8_t fatigueIndex;
+/// Myocarditis risk [1,99]
+@property (nonatomic, assign) uint8_t myocarditisRisk;
+/// Coronary heart disease risk [1,99]
+@property (nonatomic, assign) uint8_t chdRisk;
+/// Arteriosclerosis risk [1,99]
+@property (nonatomic, assign) uint8_t angiosclerosisRisk;
+/// 32 disease risk levels
+@property (nonatomic, strong) NSArray<NSNumber *> *riskParamArr;
+/// QRS duration in ms
+@property (nonatomic, assign) uint16_t qrsTime;
+/// QRS amplitude in mv 【float, multiplied by 100 and rounded by software】
+@property (nonatomic, assign) double qrsAmp;
+/// Real-time mean of PWV, measurement range [6,20] m/s; atherosclerosis indicator, abnormal range > 15 m/s 【float, multiplied by 100 and rounded by software】
+@property (nonatomic, assign) double avePWV;
+/// Mean ST-segment amplitude in mv; [-0.05,0.1] mv is the normal range 【float, multiplied by 100 and rounded by software】
+@property (nonatomic, assign) double stMeanAmp;
+/// SDNN, standard deviation of sinus NN intervals; normal value is (141±39) ms
+@property (nonatomic, assign) uint32_t diseaseSdnn;
+/// RMSSD, root mean square of successive differences of normal heartbeats; normal range is (27±12) ms
+@property (nonatomic, assign) uint32_t diseaseRmssd;
+/// Blood oxygen value; only valid when ecgType is 0x0F
+@property (nonatomic, assign) uint32_t aveBloodOxy;
+
+@end
+```
+
+> **Permission Note**: `result1`–`result8` and the multi-diagnosis fields (`diseaseRisk`, `pressureIndex`, `fatigueIndex`, `myocarditisRisk`, `chdRisk`, `angiosclerosisRisk`, `riskParamArr`, `qrsTime`, `qrsAmp`, `avePWV`, `stMeanAmp`, `diseaseSdnn`, `diseaseRmssd`) require ECG diagnosis permission (available to paid customers). When unauthorized, numeric fields remain `0` and `riskParamArr` is `nil`. `lead`, `aveHeart`, `aveHrv`, `aveResRate`, `aveQT`, `aveBloodOxy`, `pwvs`, and waveform/per-second arrays are returned normally. This restriction applies to both device-stored ECG reading and real-time ECG measurement.
+
+### Sample Code
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. Read the CRC list of ECG data stored on the device
+v3.readDeviceStoreECGCRCArr { success, crcArr in
+    guard success, let crcArr = crcArr, !crcArr.isEmpty else { return }
+    // 2. After filtering increments by the CRCs already saved on the application side, read the detail data
+    v3.readDeviceStoreECG(withCRCArr: crcArr) { ecgArr in
+        print("offline ECG: \(ecgArr?.count ?? 0) records")
+    }
+}
+```
+
+## Read Device-stored Body Composition Data
+
+### Prerequisites
+
+The device supports body composition measurement and has stored data. Uses the CRC deduplication mode: read the CRC list first, filter out already-read CRCs on the application side, then read the detail data by the CRC list.
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read the CRC list of body composition data stored on the device
+/// - Parameter result: CRC array callback; NSNumber is of type uint16
+- (void)readDeviceStoreBodyComCRCArr:(VPCRCArrayResultBlock)result;
+```
+
+```objective-c
+/// Read the stored body composition detail data of the given CRC list
+/// - Parameters:
+///   - crcArr: CRC list, obtained from the reading interface; filter already-read CRCs on the application side
+///   - result: reading result callback
+- (void)readDeviceStoreBodyComWithCRCArr:(NSArray<NSNumber *> *)crcArr result:(VPDeviceStoreBodyComArrayResultBlock)result;
+```
+
+### Parameter Explanation
+
+VPCRCArrayResultBlock: `(bool success, NSArray<NSNumber *> * _Nullable)`; the array elements are uint16 CRC values
+
+VPDeviceStoreBodyComArrayResultBlock: `(NSArray<VPBodyComModel *> * _Nullable)`
+
+VPBodyComModel
+
+```
+@interface VPBodyComModel : NSObject
+
+/// Measurement date yyyy-MM-dd
+@property (nonatomic, strong) NSString *date;
+/// Measurement time (end time) HH:mm:ss
+@property (nonatomic, strong) NSString *testTime;
+/// Device MAC
+@property (nonatomic, strong) NSString *mac;
+/// 0 for App measurement, 1 for device-side measurement storage
+@property (nonatomic, assign) uint8_t src;
+/// Device storage CRC for deduplication, used by device-side measurement
+@property (nonatomic, assign) uint16_t crc;
+/// Body composition A7 flag
+@property (nonatomic, assign) uint8_t type;
+/// Weight in kg
+@property (nonatomic, assign) uint8_t weight;
+/// Height in cm
+@property (nonatomic, assign) uint8_t height;
+/// Gender: 0 female, 1 male
+@property (nonatomic, assign) uint8_t gender;
+/// BMI
+@property (nonatomic, assign) double bmi;
+/// Body fat percentage
+@property (nonatomic, assign) double bodyFatPercentage;
+/// Fat mass in kg
+@property (nonatomic, assign) double fatMass;
+/// Lean body mass in kg
+@property (nonatomic, assign) double leanBodyMass;
+/// Muscle rate in percentage
+@property (nonatomic, assign) double muscleRate;
+/// Muscle mass in kg
+@property (nonatomic, assign) double muscleMass;
+/// Subcutaneous fat in percentage
+@property (nonatomic, assign) double subcutaneousFat;
+/// Body moisture in percentage
+@property (nonatomic, assign) double bodyMoisture;
+/// Water content in kg
+@property (nonatomic, assign) double waterContent;
+/// Skeletal muscle rate in percentage
+@property (nonatomic, assign) double skeletalMuscleRate;
+/// Bone mass in kg
+@property (nonatomic, assign) double boneMass;
+/// Protein percentage
+@property (nonatomic, assign) double proportionOfProtein;
+/// Protein amount in kg
+@property (nonatomic, assign) double proteinAmount;
+/// Basal metabolic rate in kcal
+@property (nonatomic, assign) double basalMetabolicRate;
+
+@end
+```
+
+### Sample Code
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. Read the CRC list of body composition data stored on the device
+v3.readDeviceStoreBodyComCRCArr { success, crcArr in
+    guard success, let crcArr = crcArr, !crcArr.isEmpty else { return }
+    // 2. After filtering increments by the CRCs already saved on the application side, read the detail data
+    v3.readDeviceStoreBodyCom(withCRCArr: crcArr) { dataArr in
+        print("offline body composition: \(dataArr?.count ?? 0) records")
+    }
+}
+```
+
+## Read Stored Manual Measurement Data (V3)
+
+### Prerequisites
+
+Determine the manual measurement types supported by the device via `VPBleCentralManage.sharedBleManager().peripheralManage.supportManualTestType`. Compared with the two-parameter interface in the "Manually Measured Stored Data" section, the V3 version adds the `optionType` parameter to specify optional additional data.
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Read the data stored by the device from manual measurements
+/// - Parameters:
+///   - timestamp: timestamp; only data after this timestamp is returned
+///   - dataType: the data types to return
+///   - optionType: the optional data types to return
+///   - result: result callback
+- (void)readManualTestDataWithTimestamp:(uint32_t)timestamp
+                               dataType:(VPManualTestDataType)dataType
+                             optionType:(VPManualTestDataType)optionType
+                                 result:(VPManualTestResultBlock)result;
+```
+
+### Parameter Explanation
+
+For `VPManualTestDataType` and the returned model `VPManualTestDataModel`, see the "Manually Measured Stored Data" section; pass `VPManualTestDataNone` for `optionType` to skip optional data.
+
+### Sample Code
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// Read only the manual measurement data of the last 7 days; dataType specifies the required data types, optionType the optional additional data
+let timestamp = UInt32(Date().timeIntervalSince1970) - 7 * 24 * 3600
+v3.readManualTestData(withTimestamp: timestamp,
+                      dataType: [.bloodPressure, .heartRate, .bloodOxygen],
+                      optionType: []) { model in
+    guard let model = model else { return }
+    print("manual measurement data: \(model)")
+}
+```
+
+## Real-time ECG Measurement
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Establish the real-time ECG measurement data channel
+/// - Parameter result: channel callback
+- (void)testECGWithResult:(VPDeviceECGTestResultBlock _Nullable)result;
+```
+
+```objective-c
+/// Start and stop ECG measurement
+/// - Parameter start: start or stop
+- (void)testECGWithStart:(BOOL)start;
+```
+
+```objective-c
+/// Start and stop ECG measurement
+/// - Parameter start: start or stop
+/// - Parameter filter: whether to filter the signal by algorithm
+- (void)testECGFilterWithStart:(BOOL)start andFilter:(BOOL)filter;
+```
+
+```objective-c
+/// Start and stop ECG measurement - 24h continuous measurement
+/// - Parameter start: start or stop
+/// - Parameter filter: whether to filter the signal by algorithm
+- (void)testECG24hWithStart:(BOOL)start andFilter:(BOOL)filter;
+```
+
+```objective-c
+/// Clear the cached data of 24h ECG measurement - 24h continuous measurement
+/// - Parameter length: the length to clear
+- (void)resetReviceArrayLength:(double)length;
+```
+
+### Parameter Explanation
+
+VPDeviceECGTestResultBlock: `(VPTestECGState, NSUInteger, VPDeviceECGModel * _Nullable)`, which are the measurement state, measurement progress, and measurement data in turn (the complete data is returned after the measurement finishes; for the model and permission notes see "Read Device-stored ECG Data")
+
+VPTestECGState
+
+| Parameter | Type | Note |
+| --- | --- | --- |
+| VPTestECGStateStart (0) | VPTestECGState | ECG detection started, no result yet |
+| VPTestECGStateTesting (1) | VPTestECGState | ECG detection in progress, heart rate value obtained |
+| VPTestECGStateNotLead (2) | VPTestECGState | Lead detached |
+| VPTestECGStateDeviceBusy (3) | VPTestECGState | Device busy and unable to test, test has ended |
+| VPTestECGStateOver (4) | VPTestECGState | Test ended normally, ended by the user |
+| VPTestECGStateFailure (5) | VPTestECGState | Test failed |
+| VPTestECGStateComplete (6) | VPTestECGState | Test completed |
+| VPTestECGStateNoFunction (7) | VPTestECGState | Device does not have this function |
+| VPTestECGStateFrequency (8) | VPTestECGState | Waveform frequency returned |
+
+### Sample Code
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. Establish the real-time ECG measurement data channel (recommended to call after the device connects successfully)
+v3.testECG(withResult: { state, progress, model in
+    // state: measurement state (see VPTestECGState), progress: measurement progress
+    if state == .complete, let ecg = model {
+        print("ECG measurement completed, average heart rate:\(ecg.aveHeart) waveform points:\(ecg.signals?.count ?? 0)")
+    }
+})
+
+// 2. Start the measurement
+v3.testECG(withStart: true)
+
+// 3. Stop the measurement
+v3.testECG(withStart: false)
+```
+
+## Real-time PTT Measurement
+
+### Class name
+
+`VPPeripheralV3Manage`
+
+### Interfaces
+
+```objective-c
+/// Establish the real-time PTT measurement data channel
+/// - Parameters:
+///   - result: per-second result callback
+///   - signals: per-second waveform callback
+- (void)testPTTWithResult:(VPDevicePTTTestResultBlock _Nullable)result
+                  signals:(VPDevicePTTSignalsBlock)signals;
+```
+
+```objective-c
+/// Start and stop PTT measurement
+/// - Parameter start: start or stop
+- (void)testPTTWithStart:(BOOL)start;
+```
+
+```objective-c
+/// Start and stop App-initiated PTT measurement
+/// - Parameter start: start or stop
+- (void)appTestPTTWithStart:(BOOL)start;
+```
+
+### Parameter Explanation
+
+VPDevicePTTTestResultBlock: `(VPTestPTTState, VPDevicePTTModel * _Nullable)`, called back once per second
+
+VPDevicePTTSignalsBlock: `(NSArray<NSNumber *> *)`, per-second waveform data
+
+VPTestPTTState
+
+| Parameter | Type | Note |
+| --- | --- | --- |
+| VPTestPTTStateStart (0) | VPTestPTTState | PTT detection started, no result yet |
+| VPTestPTTStateFrequency (1) | VPTestPTTState | Waveform frequency returned |
+| VPTestPTTStateTesting (2) | VPTestPTTState | PTT detection in progress, heart rate value obtained |
+| VPTestPTTStateNotLead (3) | VPTestPTTState | Lead detached |
+| VPTestPTTStateDeviceBusy (4) | VPTestPTTState | Device busy and unable to test, test has ended |
+| VPTestPTTStateOver (5) | VPTestPTTState | Test ended normally, ended by the user |
+| VPTestPTTStateComplete (6) | VPTestPTTState | Test completed, with diagnosis |
+| VPTestPTTStateNoFunction (7) | VPTestPTTState | Device does not have this function |
+
+VPDevicePTTModel
+
+```
+@interface VPDevicePTTModel : NSObject
+
+/// Waveform frequency, unchanged after the value is returned
+@property (nonatomic, assign) uint16_t uploadFrequency;
+/// Per-second heart rate
+@property (nonatomic, assign) uint8_t heart;
+/// Per-second HRV
+@property (nonatomic, assign) uint8_t hrv;
+/// Per-second QT
+@property (nonatomic, assign) uint16_t qt;
+/// Diagnosis result; returned only when valid data appears during measurement and the measurement has ended
+@property (nonatomic, strong) NSData *resultData;
+
+@end
+```
+
+### Sample Code
+
+```swift
+let v3 = VPPeripheralV3Manage.shareVPPeripheralManager()
+
+// 1. Establish the real-time PTT measurement data channel (result is called back once per second, signals is the per-second waveform data)
+v3.testPTT(withResult: { state, model in
+    if state == .frequency, let ptt = model {
+        print("waveform frequency:\(ptt.uploadFrequency)")
+    } else if state == .testing, let ptt = model {
+        print("heart rate:\(ptt.heart) HRV:\(ptt.hrv) QT:\(ptt.qt)")
+    } else if state == .complete, let ptt = model {
+        // The diagnosis result is returned only when valid data appears and the measurement has ended
+        print("diagnosis result: \(ptt.resultData.count) bytes")
+    }
+}, signals: { waveArray in
+    // Per-second waveform data
+})
+
+// 2. Start the PTT measurement
+v3.testPTT(withStart: true)
+
+// 3. Stop the PTT measurement
+v3.testPTT(withStart: false)
+```
+
+## Auxiliary Interfaces
+
+```objective-c
+/// Cancel all characteristic notifications
+- (void)disableNotify;
+```
+
+```objective-c
+/// Enable/disable the notification of the ADC characteristic
+- (void)enableADCCharacteristic:(BOOL)enable;
+```
+
+`disableNotify` cancels all characteristic notifications on the V3 manager and can be called when leaving the data reading scenario to release notifications; `enableADCCharacteristic` enables/disables the notification of the ADC characteristic, used in scenarios that need to receive ADC-channel data (e.g. raw waveforms). Both are low-level auxiliary interfaces and generally do not need to be called proactively.
+
+## Relation to Existing Interfaces
+
+- `readDeviceSportCRCArr:` / `readDeviceSportWithCRC:result:`: the V3 manager overrides these two interfaces (usage is the same as the "Read device motion records" section, implemented over the V3 channel); refer to that section, which is not repeated here.
+- The other common interfaces of `VPPeripheralBaseManage` (battery reading, various settings, etc.) are also available on the V3 manager: after switching the manager, call them via `VPBleCentralManage.sharedBleManager().peripheralManage`.

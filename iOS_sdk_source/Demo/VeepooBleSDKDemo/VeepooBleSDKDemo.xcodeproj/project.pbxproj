@@ -24,7 +24,6 @@
 		672E085B1E5ED92F00F60750 /* VPDFUController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 672E08591E5ED92F00F60750 /* VPDFUController.xib */; };
 		675052221E553CDD008D45BC /* VPBaseNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675052211E553CDD008D45BC /* VPBaseNavigationController.swift */; };
 		675052261E553F3F008D45BC /* VPRootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675052241E553F3F008D45BC /* VPRootViewController.swift */; };
-		675052271E553F3F008D45BC /* VPRootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 675052251E553F3F008D45BC /* VPRootViewController.xib */; };
 		6750522B1E557517008D45BC /* VPScanDeviceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6750522A1E557517008D45BC /* VPScanDeviceViewController.swift */; };
 		6757E2842196D1BD0019E8B4 /* VPTapTestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6757E2822196D1BD0019E8B4 /* VPTapTestViewController.swift */; };
 		6757E2852196D1BD0019E8B4 /* VPTapTestViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6757E2832196D1BD0019E8B4 /* VPTapTestViewController.xib */; };
@@ -74,6 +73,19 @@
 		67FC22BF1E68FF7D0029DED3 /* VPTestFatigueController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67FC22BD1E68FF7D0029DED3 /* VPTestFatigueController.swift */; };
 		67FC22C01E68FF7D0029DED3 /* VPTestFatigueController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 67FC22BE1E68FF7D0029DED3 /* VPTestFatigueController.xib */; };
 		AED6550F5A15F5F576BC2162 /* Pods_VeepooBleSDKDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A75064C534A7C08FD1E8AB4B /* Pods_VeepooBleSDKDemo.framework */; };
+		CED9E26FF14A76E88BF99FB2 /* VPV3DataReadController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943D3DB62C0086262D76 /* VPV3DataReadController.swift */; };
+		CED9E27000000000000000A0 /* VPV3BodyComController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A0 /* VPV3BodyComController.swift */; };
+		CED9E27000000000000000A1 /* VPV3ReadDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A1 /* VPV3ReadDataStore.swift */; };
+		CED9E27000000000000000A2 /* VPV3DataHubController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A2 /* VPV3DataHubController.swift */; };
+		CED9E27000000000000000A3 /* VPV3SleepDataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A3 /* VPV3SleepDataController.swift */; };
+		CED9E27000000000000000A4 /* VPV3DailyDataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A4 /* VPV3DailyDataController.swift */; };
+		CED9E27000000000000000A5 /* VPV3TempDataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A5 /* VPV3TempDataController.swift */; };
+		CED9E27000000000000000A6 /* VPV3RealtimeSportController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A6 /* VPV3RealtimeSportController.swift */; };
+		CED9E27000000000000000A7 /* VPV3SportRecordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A7 /* VPV3SportRecordController.swift */; };
+		CED9E27000000000000000A8 /* VPV3ECGRecordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A8 /* VPV3ECGRecordController.swift */; };
+		CED9E27000000000000000A9 /* VPV3ECGDetailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000A9 /* VPV3ECGDetailController.swift */; };
+		CED9E27000000000000000AA /* VPV3ECGWaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000AA /* VPV3ECGWaveView.swift */; };
+		CED9E27000000000000000AB /* VPV3Value1Cell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C82943E00000000000000AB /* VPV3Value1Cell.swift */; };
 		FE03AEF32F0E8576008C1C73 /* VP4GViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE03AEE92F0E8576008C1C73 /* VP4GViewController.swift */; };
 		FE03AEF42F0E8576008C1C73 /* VPGSRViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE03AEED2F0E8576008C1C73 /* VPGSRViewController.swift */; };
 		FE03AEF52F0E8576008C1C73 /* VPDeviceSportViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE03AEEF2F0E8576008C1C73 /* VPDeviceSportViewController.swift */; };
@@ -191,6 +203,19 @@
 		0409743524986F0A006076EC /* VPSOSViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPSOSViewController.swift; sourceTree = "<group>"; };
 		0409743624986F0A006076EC /* VPSOSViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VPSOSViewController.xib; sourceTree = "<group>"; };
 		044ECB1725E3A358002D090C /* VPPath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPPath.swift; sourceTree = "<group>"; };
+		1C82943D3DB62C0086262D76 /* VPV3DataReadController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3DataReadController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A0 /* VPV3BodyComController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3BodyComController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A1 /* VPV3ReadDataStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3ReadDataStore.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A2 /* VPV3DataHubController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3DataHubController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A3 /* VPV3SleepDataController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3SleepDataController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A4 /* VPV3DailyDataController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3DailyDataController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A5 /* VPV3TempDataController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3TempDataController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A6 /* VPV3RealtimeSportController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3RealtimeSportController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A7 /* VPV3SportRecordController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3SportRecordController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A8 /* VPV3ECGRecordController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3ECGRecordController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000A9 /* VPV3ECGDetailController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3ECGDetailController.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000AA /* VPV3ECGWaveView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3ECGWaveView.swift; sourceTree = "<group>"; };
+		1C82943E00000000000000AB /* VPV3Value1Cell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VPV3Value1Cell.swift; sourceTree = "<group>"; };
 		2B3A1FF32F1E5220F815EC66 /* Pods-VeepooBleSDKDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VeepooBleSDKDemo.release.xcconfig"; path = "Pods/Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo.release.xcconfig"; sourceTree = "<group>"; };
 		6707B09F1E72504A00207523 /* VPSettingBrightController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPSettingBrightController.swift; sourceTree = "<group>"; };
 		6707B0A01E72504A00207523 /* VPSettingBrightController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VPSettingBrightController.xib; sourceTree = "<group>"; };
@@ -208,7 +233,6 @@
 		672E08591E5ED92F00F60750 /* VPDFUController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VPDFUController.xib; sourceTree = "<group>"; };
 		675052211E553CDD008D45BC /* VPBaseNavigationController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPBaseNavigationController.swift; sourceTree = "<group>"; };
 		675052241E553F3F008D45BC /* VPRootViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPRootViewController.swift; sourceTree = "<group>"; };
-		675052251E553F3F008D45BC /* VPRootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VPRootViewController.xib; sourceTree = "<group>"; };
 		6750522A1E557517008D45BC /* VPScanDeviceViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VPScanDeviceViewController.swift; sourceTree = "<group>"; };
 		6757E2822196D1BD0019E8B4 /* VPTapTestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPTapTestViewController.swift; sourceTree = "<group>"; };
 		6757E2832196D1BD0019E8B4 /* VPTapTestViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VPTapTestViewController.xib; sourceTree = "<group>"; };
@@ -384,6 +408,26 @@
 			path = "联定制";
 			sourceTree = "<group>";
 		};
+		14D7050AB4E96E806ADD4958 /* V3DataRead */ = {
+			isa = PBXGroup;
+			children = (
+				1C82943D3DB62C0086262D76 /* VPV3DataReadController.swift */,
+				1C82943E00000000000000A1 /* VPV3ReadDataStore.swift */,
+				1C82943E00000000000000A2 /* VPV3DataHubController.swift */,
+				1C82943E00000000000000A3 /* VPV3SleepDataController.swift */,
+				1C82943E00000000000000A4 /* VPV3DailyDataController.swift */,
+				1C82943E00000000000000A5 /* VPV3TempDataController.swift */,
+				1C82943E00000000000000A6 /* VPV3RealtimeSportController.swift */,
+				1C82943E00000000000000A7 /* VPV3SportRecordController.swift */,
+				1C82943E00000000000000A8 /* VPV3ECGRecordController.swift */,
+				1C82943E00000000000000A9 /* VPV3ECGDetailController.swift */,
+				1C82943E00000000000000AA /* VPV3ECGWaveView.swift */,
+				1C82943E00000000000000A0 /* VPV3BodyComController.swift */,
+				1C82943E00000000000000AB /* VPV3Value1Cell.swift */,
+			);
+			path = V3DataRead;
+			sourceTree = "<group>";
+		};
 		67057F991E655D830084D6AB /* VeepooTools */ = {
 			isa = PBXGroup;
 			children = (
@@ -404,6 +448,7 @@
 		675052231E553F12008D45BC /* VeepooSDKViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				14D7050AB4E96E806ADD4958 /* V3DataRead */,
 				FEB932A2309DBDD00031F59E /* 游戏控制 */,
 				FE75DB6E3090583900F1D850 /* 马达震动 */,
 				FE75DB703090583900F1D850 /* 佩戴方式 */,
@@ -443,7 +488,6 @@
 				67BA724F23581393004E6E1E /* PTT */,
 				67640D501E56CF2E008D9D71 /* veepooSDKOtherControllers */,
 				675052241E553F3F008D45BC /* VPRootViewController.swift */,
-				675052251E553F3F008D45BC /* VPRootViewController.xib */,
 				6750522A1E557517008D45BC /* VPScanDeviceViewController.swift */,
 				FE6C1C142A83469C007276E6 /* VPScanDeviceV2ViewController.swift */,
 				67640D481E55C22E008D9D71 /* VPMessageRemindViewController.swift */,
@@ -1068,7 +1112,6 @@
 				FE65720F25B930AD00672A8B /* VPPhotoDialViewController.xib in Resources */,
 				FE8E3A4726F5E31200065ADB /* VPTextAlarmCell.xib in Resources */,
 				67CA7E361EF3BAD5000D8745 /* VPEditNewAlarmController.xib in Resources */,
-				675052271E553F3F008D45BC /* VPRootViewController.xib in Resources */,
 				FE3F5ED92BFF611A00A43838 /* VPG08WViewController.xib in Resources */,
 				FE722C0A25F5D41900EA675E /* VPFindDeviceViewController.xib in Resources */,
 				67CB1CB21E52D26E00805649 /* Assets.xcassets in Resources */,
@@ -1112,11 +1155,13 @@
 				"${PODS_ROOT}/Target Support Files/Pods-VeepooBleSDKDemo/Pods-VeepooBleSDKDemo-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/FMDB/FMDB.framework",
 				"${BUILT_PRODUCTS_DIR}/MJExtension/MJExtension.framework",
+				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FMDB.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MJExtension.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1212,6 +1257,19 @@
 				FEFA5486266B48D50071E61B /* VPTemperatureViewController.swift in Sources */,
 				FECF31FD2AFC8DB900012184 /* VPContactCell.swift in Sources */,
 				675052261E553F3F008D45BC /* VPRootViewController.swift in Sources */,
+				CED9E26FF14A76E88BF99FB2 /* VPV3DataReadController.swift in Sources */,
+				CED9E27000000000000000A1 /* VPV3ReadDataStore.swift in Sources */,
+				CED9E27000000000000000A2 /* VPV3DataHubController.swift in Sources */,
+				CED9E27000000000000000A3 /* VPV3SleepDataController.swift in Sources */,
+				CED9E27000000000000000A4 /* VPV3DailyDataController.swift in Sources */,
+				CED9E27000000000000000A5 /* VPV3TempDataController.swift in Sources */,
+				CED9E27000000000000000A6 /* VPV3RealtimeSportController.swift in Sources */,
+				CED9E27000000000000000A7 /* VPV3SportRecordController.swift in Sources */,
+				CED9E27000000000000000A8 /* VPV3ECGRecordController.swift in Sources */,
+				CED9E27000000000000000A9 /* VPV3ECGDetailController.swift in Sources */,
+				CED9E27000000000000000AA /* VPV3ECGWaveView.swift in Sources */,
+				CED9E27000000000000000A0 /* VPV3BodyComController.swift in Sources */,
+				CED9E27000000000000000AB /* VPV3Value1Cell.swift in Sources */,
 				FEB398AC2FE23222002DAC2D /* VPReminderEventVC.swift in Sources */,
 				FEE8F12230189BE400268B4B /* VPECGTestVC.swift in Sources */,
 				67FC22951E6560860029DED3 /* MBProgressHUD.m in Sources */,
@@ -1319,7 +1377,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -1369,7 +1427,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";

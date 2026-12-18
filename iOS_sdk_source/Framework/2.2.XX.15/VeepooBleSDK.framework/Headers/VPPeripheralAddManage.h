@@ -10,6 +10,7 @@
 // 自定义读取使用
 #import "VPPeripheralBaseManage.h"
 
+__attribute__((deprecated("Please Use VPPeripheralV3Manage")))
 @interface VPPeripheralAddManage : VPPeripheralBaseManage
 
 + (instancetype)shareVPPeripheralManager;
